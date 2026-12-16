@@ -1,6 +1,11 @@
 ## Try a morning brief without connecting an account
 
-Download **Source code (zip)** from [Beta 5](https://github.com/AtlasOmnia/ruby-for-hermes/releases/tag/v0.1.0-beta.5), extract it and open a terminal in the folder containing `core` and `demo`. Choose the machine that runs Ruby, not the phone where you want to read messages.
+Choose a version first:
+
+- **Beta 5 (latest prerelease):** download **Source code (zip)** from the [Beta 5 release](https://github.com/AtlasOmnia/ruby-for-hermes/releases/tag/v0.1.0-beta.5).
+- **Beta 6 in development:** use **Code → Download ZIP** on [`main`](https://github.com/AtlasOmnia/ruby-for-hermes), or clone the repository. `main` can change at any time and has no release tag.
+
+Extract it and open a terminal in the folder containing `core` and `demo`. Choose the machine that runs Ruby, not the phone where you want to read messages.
 
 ### macOS
 
@@ -21,11 +26,11 @@ mkdir -p "$SANDBOX/hermes/profiles/ruby"
 "$HERMES_PY" core/rubyctl.py install --dry-run --hermes-home "$SANDBOX/hermes"
 ```
 
-Check for `DRY RUN`, the temporary path, `shadow`, and paused Tick, Shadow digest and Dream jobs. No mission job should be created. For installation, continue with [Quickstart, Part A](https://github.com/AtlasOmnia/ruby-for-hermes/blob/v0.1.0-beta.5/docs/QUICKSTART.md). Enabling the plugin can download dependencies and update Hermes even with a temporary home.
+Check for `DRY RUN`, the temporary path, `shadow`, and paused Tick, Shadow digest and Dream jobs. No mission job should be created. On `main`, installation also copies the opt-in `ruby_model` plugin into the Ruby profile but never enables it. For installation, continue with [Quickstart, Part A](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/QUICKSTART.md). Installing enables Ruby's `ruby_feedback` plugin, which can download dependencies and update Hermes even with a temporary home.
 
 ### Linux and Docker
 
-Use [Linux setup](https://github.com/AtlasOmnia/ruby-for-hermes/blob/v0.1.0-beta.5/docs/LINUX.md). Run commands inside the container if Hermes lives there. The documented container uses `/opt/hermes/.venv/bin/python` and `/opt/data` as the Hermes root, not `/opt/data/profiles/ruby`. Check your own mounts first. Apple collectors and iMessage need a Mac.
+Use [Linux setup](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md). Run commands inside the container if Hermes lives there. The documented container uses `/opt/hermes/.venv/bin/python` and `/opt/data` as the Hermes root, not `/opt/data/profiles/ruby`. Check your own mounts first. Apple collectors, Almanac and iMessage need a Mac.
 
 ### Windows 11 practice preview
 
@@ -37,4 +42,4 @@ py -3.14 -m venv .ruby-demo
 .\.ruby-demo\Scripts\python.exe demo\windows_smoke.py
 ```
 
-Installing `tzdata` needs a download. The smoke test runs offline. **SMOKE OK** confirms a fictional brief and simulated Telegram replies, not live delivery or the Desktop UI. [Windows guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/v0.1.0-beta.5/docs/WINDOWS.md)
+Installing `tzdata` needs a download. The smoke test runs offline. **SMOKE OK** confirms a fictional brief and simulated Telegram replies, not live delivery or the Desktop UI. [Windows guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/WINDOWS.md)

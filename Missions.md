@@ -11,7 +11,7 @@ Use a reminder if you need a nudge to attend a meeting. Use a Mission if you nee
 
 ### First example: a renewal meeting
 
-Follow the [offline example with complete input files](https://github.com/AtlasOmnia/ruby-for-hermes/blob/v0.1.0-beta.5/docs/MISSIONS.md#worked-example-a-meeting-brief-fully-offline). Use a fictional agenda and a future decision deadline. A **catalog** says what Ruby may read. An **event** says what to prepare and by when.
+Follow the [offline example with complete input files](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/MISSIONS.md#worked-example-a-meeting-brief-fully-offline). Use a fictional agenda and a future decision deadline. A **catalog** says what Ruby may read. An **event** says what to prepare and by when.
 
 1. Create the synthetic workspace, select the permitted category and register the agenda and event. Setup alone leaves Missions off.
 2. Enable local preparation with public research off. Use the current revision and the confirmation shown in your own terminal.
@@ -26,4 +26,4 @@ mission --data-dir "$WS" run-once
 
 4. Open the packet using the guide's inspection step. Compare cited facts with **Sources**, then check **Missing evidence** and **Uncertainties and conflicts** before relying on the recommendation.
 
-Preparing a packet doesn't book, send or edit anything. Scheduled runs need a separate job. An optional executor needs separate approval to change an existing Todoist task. [Permissions, retention and revocation](https://github.com/AtlasOmnia/ruby-for-hermes/blob/v0.1.0-beta.5/docs/MISSIONS.md)
+Preparing a packet doesn't book, send or edit anything. Scheduled runs need a separate job. An optional executor needs separate approval to change an existing Todoist task. [Permissions, retention and revocation](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/MISSIONS.md)
