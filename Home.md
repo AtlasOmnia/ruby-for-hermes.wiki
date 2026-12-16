@@ -10,6 +10,7 @@ New here? Try the offline demo first. It uses fictional data, sends nothing and 
 
 | I want to… | What I'll learn |
 | --- | --- |
+| [See a first day with Ruby](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/A-First-Day-with-Ruby) | A sample brief, a meeting checklist and what reaches Discord |
 | [Try the offline demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started) | Mac, Linux, Docker and Windows setup paths |
 | [Choose sources and a model](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models) | What works with your existing tools |
 | [Connect Apple apps with Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac) | When you can skip the separate Mac app |

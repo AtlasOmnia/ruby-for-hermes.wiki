@@ -1,5 +1,6 @@
 **[Ruby for Hermes](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Home)**
 
+* [A first day with Ruby](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/A-First-Day-with-Ruby)
 * [Try the offline demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started)
 * [Choose sources and a model](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models)
 * [Connect Apple apps with Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac)
