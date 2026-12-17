@@ -2,6 +2,8 @@
 
 Use a reminder if you need a nudge to attend a meeting. Use a Mission if you need an agenda summary and a checklist before you walk in. Missions start disabled, including on upgrade.
 
+In Beta 7, look under **Goals & routines → Prep work** in the Ruby profile. Setup happens on the computer running Ruby, not in that panel. If the section is missing, check that [Ruby Controls](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/controls/README.md) and Ruby are compatible. Review the permissions there before turning preparation on.
+
 | Kind | What you can review locally |
 | --- | --- |
 | Meeting | Agenda, participants and a checklist in agenda order |

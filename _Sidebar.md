@@ -1,14 +1,18 @@
 **[Ruby for Hermes](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Home)**
 
-* [A first day with Ruby](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/A-First-Day-with-Ruby)
+* [A sample day](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/A-First-Day-with-Ruby)
 * [Try the offline demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started)
-* [Choose sources and a model](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models)
-* [Connect Apple apps with Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac)
-* [Connect Telegram, iMessage or inbox notifications](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging)
-* [Set check-ins, quiet hours and time zone](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls)
-* [Prepare a meeting or deadline](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Missions)
-* [Pause, protect data or roll back](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery)
-* [Diagnose a missing brief](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Troubleshooting)
-* [Beta 6 on main](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-6-Preview)
+* [Five places in Controls](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Home#five-places-in-ruby-controls)
+* [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections)
 
-[Releases](https://github.com/AtlasOmnia/ruby-for-hermes/releases) · [Support](https://github.com/AtlasOmnia/ruby-for-hermes/issues)
+**Using Ruby**
+
+* [Schedule, goals and style](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls)
+* [Sources and models](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models)
+* [Apple apps with Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac)
+* [Messages and alerts](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging)
+* [Prep work (Missions)](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Missions)
+* [Privacy and recovery](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery)
+* [Troubleshooting](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Troubleshooting)
+
+[Beta 7 and earlier changes](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-7-Preview) · [Detailed guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md) · [Releases](https://github.com/AtlasOmnia/ruby-for-hermes/releases) · [Support](https://github.com/AtlasOmnia/ruby-for-hermes/issues)

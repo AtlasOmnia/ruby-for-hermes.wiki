@@ -10,7 +10,7 @@ Only if you want **Apple Calendar, Apple Reminders or Apple Maps travel times** 
 
 ### If you already have it on your Mac
 
-**On `main` (Beta 6 in development):** open **Ruby Controls → Choices → Almanac** in the Ruby profile. Ruby looks for the app in `~/Applications` or `/Applications`. **Detected** only means the app was found. Ruby doesn't open it, check its permissions or confirm it's the app you trust. Review one source, read its effects, then **Confirm**. Repeat only for the sources you want. Nothing here starts jobs. Disconnecting Calendar also turns off travel. [Almanac on macOS](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md#almanac-on-macos)
+**In the Beta 7 preview:** open **Ruby Controls → Setup → Almanac** in the Ruby profile. Ruby looks for the app in `~/Applications` or `/Applications`. **Detected** only means the app was found. Ruby doesn't open it, check its permissions or confirm it's the app you trust. Below [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections), select **Turn on…** for one source, read its effects, then **Confirm**. Almanac still needs the relevant macOS permission when Ruby reads that source. Repeat only for the sources you want. Nothing here starts jobs. Disconnecting Calendar also turns off travel. [Almanac on macOS](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md#almanac-on-macos)
 
 **On Beta 5:** use the [Beta 5 examples](https://github.com/AtlasOmnia/ruby-for-hermes/tree/v0.1.0-beta.5/core/config) for the Mac running Ruby.
 

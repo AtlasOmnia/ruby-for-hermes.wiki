@@ -1,26 +1,33 @@
-## Ruby for Hermes
+# Ruby for Hermes
 
-Ruby checks the sources you choose and decides whether a short reminder would help. For example, it can flag a bill due today, ask how a planned task went or prepare a checklist before a meeting.
+Ruby is a personal assistant that checks in without waiting for you to ask. It runs on your computer in its own Hermes profile. You choose its sources, timing and messages.
 
-**[Download Beta 5](https://github.com/AtlasOmnia/ruby-for-hermes/releases/tag/v0.1.0-beta.5)**, the latest prerelease · [Release notes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/CHANGELOG.md) · [Repository](https://github.com/AtlasOmnia/ruby-for-hermes)
+> The water bill is due today and is not on autopay.
 
-**Beta 6 is in development on `main`.** It has no release tag or download yet. These pages describe `main` and say where Beta 5 differs. [What's in Beta 6](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-6-Preview)
+Ruby can point out what needs attention and why. [Try the offline demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started) to see this fictional brief, including a line Ruby rejects because it claims Ruby already took action. No account or live model needed. [Walk through a sample day](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/A-First-Day-with-Ruby).
 
-New here? Try the offline demo first. It uses fictional data, sends nothing and shows you exactly which suggestion Ruby rejected.
+## Five places in Ruby Controls
 
-| I want to… | What I'll learn |
+| Open | When you want to… |
 | --- | --- |
-| [See a first day with Ruby](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/A-First-Day-with-Ruby) | A sample brief, a meeting checklist and what reaches Discord |
-| [Try the offline demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started) | Mac, Linux, Docker and Windows setup paths |
-| [Choose sources and a model](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models) | What works with your existing tools |
-| [Connect Apple apps with Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac) | When you can skip the separate Mac app |
-| [Connect Telegram, iMessage or inbox notifications](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) | Why chat can work while reminders stay paused |
-| [Set check-ins, quiet hours and time zone](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls) | How to adjust timing, tone and daily limits |
-| [Prepare a meeting or deadline](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Missions) | How to check citations before using a draft |
-| [Pause, protect data or roll back](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery) | How to stop checks and keep test data separate |
-| [Diagnose a missing brief](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Troubleshooting) | What to check before reinstalling |
-| [Beta 6 on main](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-6-Preview) | What is new, and what is still missing |
+| **Home** | See today's timeline, check **For you** or pause Ruby. |
+| **Schedule** | [Choose hours and how often Ruby checks in](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls). |
+| **Goals & routines** | Track a goal, try a routine or review [Prep work](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Missions) before a meeting. |
+| **Style** | Ask for shorter messages or tell Ruby what to bring up. |
+| **Setup** | Check **Is everything working?** and choose [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections). |
 
-### Before you connect a real account
+## What should I connect?
 
-Ruby starts in practice mode with scheduled jobs paused. Leave Telegram disconnected for a silent trial: the evening digest can post if configured and resumed. Schedules use **America/New_York** unless you choose another zone on `main`. Tests used synthetic data, not live accounts, live model providers or real message delivery.
+[Start with one connection](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections). For a bill, a local file may be enough. A task list, a model that helps write suggestions and a place to receive messages are separate choices. You can leave them all alone for the demo.
+
+![Home with Pause Ruby, today's timeline and For you. Fictional example.](https://raw.githubusercontent.com/AtlasOmnia/ruby-for-hermes/main/docs/images/controls-home.png)
+
+## Before using real information
+
+A fresh install starts in practice mode with scheduled jobs paused. Practice can still **read real sources** if you connect them. For a silent trial, leave messaging disconnected and the evening digest paused. Check the time zone (New York by default).
+
+- [Choose sources and a model](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models) · [Apple apps with Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac)
+- [Private chat or a simple alert](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) · [Pause, privacy and recovery](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery) · [Missing brief?](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Troubleshooting)
+- [Detailed user guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md) · [Repository](https://github.com/AtlasOmnia/ruby-for-hermes) · [Changelog](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/CHANGELOG.md)
+
+**Version:** These pages describe the unreleased Beta 7 preview on `main`, including [features carried forward from Beta 6](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-7-Preview). The [Beta 5 prerelease](https://github.com/AtlasOmnia/ruby-for-hermes/releases/tag/v0.1.0-beta.5) has older controls. Check [Releases](https://github.com/AtlasOmnia/ruby-for-hermes/releases) for downloads. Fictional examples and offline checks don't establish live delivery.
