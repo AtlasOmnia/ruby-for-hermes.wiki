@@ -1,5 +1,6 @@
 **[Ruby for Hermes](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Home)**
 
+* [Beta 10.3: Integrations & Feedback](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.3-Preview)
 * [Beta 10.2 preview](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.2-Preview)
 * [A sample day](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/A-First-Day-with-Ruby)
 * [Try the offline demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started)

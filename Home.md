@@ -10,7 +10,7 @@ Ruby can point out what needs attention and why. [Try the offline demo](https://
 
 | Open | When you want to… |
 | --- | --- |
-| **Home** | See today's timeline, check **For you** or pause Ruby. |
+| **Home** | See today's timeline, rate messages under **Feedback**, check **For you** or pause Ruby. |
 | **Schedule** | [Choose hours and how often Ruby checks in](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls). |
 | **Goals & routines** | Track a goal, try a routine or review [Prep work](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Missions) before a meeting. |
 | **Style** | Ask for shorter messages or tell Ruby what to bring up. |
@@ -30,4 +30,4 @@ A fresh install starts in practice mode with scheduled jobs paused. Practice can
 - [Private chat or a simple alert](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) · [Pause, privacy and recovery](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery) · [Missing brief?](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Troubleshooting)
 - [Detailed user guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md) · [Repository](https://github.com/AtlasOmnia/ruby-for-hermes) · [Changelog](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/CHANGELOG.md)
 
-**Version:** The [Beta 10.2 source preview](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.2-Preview) adds offline practice examples to `main`. Installed Ruby remains separate, including [features carried forward from Beta 6](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-7-Preview). The [Beta 5 prerelease](https://github.com/AtlasOmnia/ruby-for-hermes/releases/tag/v0.1.0-beta.5) has older controls. Check [Releases](https://github.com/AtlasOmnia/ruby-for-hermes/releases) for downloads. Fictional examples and offline checks don't establish live delivery.
+**Version:** [Beta 10.3: Integrations & Feedback](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.3-Preview) is the current source preview. The [Beta 10.2 source preview](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.2-Preview) adds offline practice examples to `main`. Installed Ruby remains separate, including [features carried forward from Beta 6](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-7-Preview). The [Beta 5 prerelease](https://github.com/AtlasOmnia/ruby-for-hermes/releases/tag/v0.1.0-beta.5) has older controls. Check [Releases](https://github.com/AtlasOmnia/ruby-for-hermes/releases) for downloads. Fictional examples and offline checks don't establish live delivery.

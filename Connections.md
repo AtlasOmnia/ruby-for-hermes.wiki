@@ -2,6 +2,8 @@
 
 For the [sample brief](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started), **nothing**. For your own reminders, start with one question: “What's due today?” Try a local bills file before giving Ruby access to mail. If you already use a task list, check one familiar due date against the original.
 
+For Gmail, Todoist, TickTick backups, iPhone Reminders and WhatsApp, see [Beta 10.3: Integrations & Feedback](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.3-Preview).
+
 ## Choose the smallest option that helps
 
 | I want… | Where to start | What it can and cannot do |

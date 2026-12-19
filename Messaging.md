@@ -1,5 +1,7 @@
 ## Chat and scheduled reminders are separate
 
+**[Beta 10.3 feedback](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.3-Preview):** React or reply directly to a supported message. For generic notices, use **Home → Feedback → Review outputs** in Controls. No command is required.
+
 A reply to `/help` proves the bot can chat. It doesn't prove Ruby has a usable source, a working model or permission to send a scheduled reminder.
 
 | Option | What it delivers | Replies |
@@ -20,7 +22,7 @@ We tested the connection choices in Ruby Controls with fictional data. These tes
 
 ### Inbox notifications through Hermes (Beta 7 preview)
 
-For any platform already connected to the Ruby profile with a home channel, Hermes can post **“Ruby has a suggestion. Open Ruby to review it.”** No extra plugin or bot token is needed.
+For an eligible destination already connected to the Ruby profile, including a supported WhatsApp or WhatsApp Cloud home chat, Hermes can post **“Ruby has a suggestion. Open Ruby to review it.”** No extra plugin or bot token is needed.
 
 1. Open **Setup → Connections → Alert when a suggestion is waiting**, select **Change**, choose a platform, then **Review choice**. Check the home channel before selecting **Confirm**. From a terminal, `"$HERMES_PY" core/rubyctl.py notices status` shows the options and the exact `select` command.
 2. Read the suggestions themselves on the Ruby computer with `"$HERMES_PY" core/rubyctl.py notices review`.
