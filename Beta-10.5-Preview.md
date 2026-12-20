@@ -25,6 +25,8 @@ Keep Ruby and its feedback plugin at 0.20.1 together with Controls 0.10.1. You d
 
 Tested offline with synthetic fixtures and a simulated host. No live parent assistant or chat platform was part of those runs.
 
+Windows testing covered 294 distinct checks across focused runs, including file permissions and concurrent stop requests. The full Windows suite was not run.
+
 Thanks to [@Thaeland](https://github.com/Thaeland) for pull requests [#6](https://github.com/AtlasOmnia/ruby-for-hermes/pull/6), [#7](https://github.com/AtlasOmnia/ruby-for-hermes/pull/7), [#8](https://github.com/AtlasOmnia/ruby-for-hermes/pull/8) and [#9](https://github.com/AtlasOmnia/ruby-for-hermes/pull/9), and [@phoebsie](https://github.com/phoebsie) for pull request [#11](https://github.com/AtlasOmnia/ruby-for-hermes/pull/11).
 
 Thanks to [@rpmalouin](https://github.com/rpmalouin) for reporting issues [#1](https://github.com/AtlasOmnia/ruby-for-hermes/issues/1) and [#2](https://github.com/AtlasOmnia/ruby-for-hermes/issues/2), and [@judah-hermes-agent](https://github.com/judah-hermes-agent) for reporting issue [#10](https://github.com/AtlasOmnia/ruby-for-hermes/issues/10).
