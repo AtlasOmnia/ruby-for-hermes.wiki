@@ -43,7 +43,7 @@ Reply directly to the message you mean.
 | `go` | Accepts that offer or plan. A late `go` applies only to what is still possible |
 | `done`, `skip`, `later`, `+30` | Answers a check-in, and updates that block if you accepted the day plan |
 | `tomorrow` | Moves the task to tomorrow in Todoist, if you accepted the day plan and set up `ruby-hands` |
-| `undo`, as a reply to the original suggestion or the "Applied" message | Undoes a task change, within 24 hours |
+| `undo`, as a reply to the original suggestion, "Okay, doing it now…" or the "Applied" message | Undoes a task change, within 24 hours. If the change isn't confirmed yet, Ruby says so; reply `undo` to the "Applied" message when it arrives |
 | `stop`, `stop today`, `pause 2h`, `resume` | Controls interruptions |
 
 A plain "yes" doesn't mark a task done, and `done` doesn't complete it in Todoist. If you don't answer a check-in for an accepted plan, Ruby can move that block later the same day.
