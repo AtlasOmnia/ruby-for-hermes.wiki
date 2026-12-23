@@ -2,8 +2,8 @@
 
 | Option | What arrives | Replies |
 | --- | --- | --- |
-| **Telegram** | Personal reminders in a private chat with your own bot | Yes |
-| **iMessage** | Personal and work reminders, with a separate `ruby_imsg` Mac plugin that isn't included | Yes |
+| **Telegram** | Personal reminders in a private chat with your own bot, on any phone or computer | Yes |
+| **iMessage** (Mac) | Personal and work reminders, with a separate `ruby_imsg` plugin that isn't included | Yes |
 | **Alert in a Hermes home channel** (Discord, Matrix, WhatsApp and others) | One fixed line. You read the suggestion on Ruby's computer | No |
 | **[Host relay](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HOST-RELAY.md)** | Ruby's text, delivered by another assistant that already has a private chat with you | Ratings and some answers, no approvals |
 
@@ -18,7 +18,7 @@ A reply to `/help` proves the bot can chat. It doesn't prove Ruby has a source, 
 3. Run `hermes -p ruby gateway status`. If nothing is running, start it with `hermes -p ruby gateway run`. Don't start a second copy. Send `/help` in the private chat.
 4. Check practice results, then resume the jobs you want and switch to live messages, as in Quickstart steps 4 and 5.
 
-**Keep the digest paused** unless you want a summary in Telegram. It can post even in practice mode.
+**Keep the evening digest (the Shadow digest job) paused** unless you want a summary in Telegram. It can post even in practice mode.
 
 ### Get an alert instead
 
@@ -58,4 +58,4 @@ Ruby stores the rating, not your sentence. A rating never approves an action. If
 
 ### Work reminders
 
-Anything involving work goes by iMessage only. Without a checked iMessage connection, Ruby holds the whole message, even if it also covers personal items. Signing in to Messages isn't enough. Never post conversation identifiers, tokens or `.env` contents in an issue.
+Anything involving work goes by iMessage only, which needs a Mac. Without a checked iMessage connection, Ruby holds the whole message, even if it also covers personal items. Signing in to Messages isn't enough. Never post conversation identifiers, tokens or `.env` contents in an issue.

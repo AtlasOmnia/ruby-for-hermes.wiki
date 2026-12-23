@@ -8,14 +8,14 @@
 
 * [Schedule, goals and style](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls)
 * [Suggestions and web lookups](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Suggestions-and-Web-Lookups)
-* [Prep work (Missions)](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Missions)
+* [Prep work](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Prep-Work)
 * [Messages, alerts and feedback](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging)
 
 **Connecting Ruby**
 
 * [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections)
 * [Sources and models](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models)
-* [Apple apps with Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac)
+* [Apple apps with Almanac (Mac, optional)](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac)
 
 **Staying in control**
 

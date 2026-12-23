@@ -7,21 +7,21 @@ For the [sample brief](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Gettin
 | I want… | Where to set it up | What it can and cannot do |
 | --- | --- | --- |
 | Todoist | [Todoist reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/INTEGRATIONS.md#gmail-and-todoist) | Reads tasks. The only task list that works with day plans and [day suggestions](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Suggestions-and-Web-Lookups). Changing a task needs separate setup and your reply. |
-| Apple Calendar, Reminders or travel times | **Setup → Almanac** | Needs a [separate Mac app](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac). Turn on just the source you want. Travel needs Calendar and can send locations to Apple Maps. |
 | TickTick | **Setup → Connections → TickTick**, after [signing in through Hermes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/TICKTICK.md) | Reads today's unfinished tasks. Ruby can't complete or move them. You can also review a backup file offline. |
-| Hermes Kanban | **Setup → Connections → To-do list** | Appears if the Ruby profile has the `kanban` toolset. Read-only. Cards count as work. |
+| Hermes Kanban | **Setup → Connections → To-do list** | Appears if the Ruby profile has the `kanban` toolset. Read-only. Kanban cards have no due dates and count as work, so without iMessage (Mac) Ruby can't message you about them, and a card can hold back other reminders from the same check. |
 | Gmail | [Gmail reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/INTEGRATIONS.md#gmail-and-todoist) | Reads unread inbox subjects, not bodies. |
 | Google Calendar | [Google Calendar reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md) | Reads titles, times and locations. |
+| Apple Calendar, Reminders or travel times (Mac) | **Setup → Almanac** | Needs a [separate app](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac). Turn on just the source you want. Travel needs Calendar and can send locations to Apple Maps. |
 | Mail, notes, bills, weather or other assistants' conversations | [Source settings](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models) | Set in local files. |
 | Help deciding what to say | [Model setup](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models#which-model-does-ruby-use) | A local model, or your Hermes model through **Setup → Connections → Ruby's thinking**. |
-| Private reminders | [Telegram or iMessage](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) | Set up outside Controls. **Where Ruby texts you** is always empty. |
-| Just a heads-up | **Setup → Connections → Alert when a suggestion is waiting** | One fixed alert in a Hermes home channel. You read the suggestion on Ruby's computer. |
+| Private reminders | [Telegram, or iMessage (Mac)](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) | Set up outside Controls. **Where Ruby texts you** is always empty. |
+| Just an alert | **Setup → Connections → Alert when a suggestion is waiting** | One fixed alert in a Hermes home channel. You read the suggestion on Ruby's computer. |
 
 Use one task list at a time. Choosing Kanban switches Todoist and Reminders off. TickTick is refused until you turn the others off.
 
 **Which privacy category?** For Gmail, Google Calendar, Todoist and TickTick, one category covers the whole account. Choose `work` for a mixed account. Anything involving work goes out by iMessage only, and a Hermes model isn't asked about it. Without iMessage, one work item can also hold back the personal reminders from the same check.
 
-**Which computer matters?** The one running Ruby, not your phone. On [Linux or Docker](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md), use sources that aren't Apple's. [Windows 11](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/WINDOWS.md) is a practice preview.
+**Which computer matters?** The one running Ruby, not your phone. You can read Telegram messages on any phone or computer. Rows marked **(Mac)** need Ruby to run on a Mac, and so do messages about work. [Linux and Docker](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md) are supported, and [Windows 11](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/WINDOWS.md) is a practice preview.
 
 ## Before you switch
 

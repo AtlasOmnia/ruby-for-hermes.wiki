@@ -43,7 +43,7 @@ Under **Goals & routines → Goals**, select **+ New goal**, type "Prepare for m
 
 For something that repeats, open **Routines → Add a routine**. You can pick a morning summary, a bill check, a habit or savings check-in, or write your own. Set the time, select **See what will happen**, then **Turn it on**. Results appear on this page, not in a message.
 
-**Overnight ideas** appear here too if you [turn on that pass](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#review-rubys-overnight-ideas). Mark each one **Useful** or **Not useful**. Ruby doesn't send these ideas.
+**Overnight ideas** appear here too if you [turn them on](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#review-rubys-overnight-ideas). Mark each one **Useful** or **Not useful**. Ruby doesn't send these ideas.
 
 ### Morning brief, midday check and wrap-up
 

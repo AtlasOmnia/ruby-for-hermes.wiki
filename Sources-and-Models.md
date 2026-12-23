@@ -1,16 +1,19 @@
 ## Start with one useful source
 
+You don't need a Mac or any Apple app for personal and business reminders. Messages about work are the exception: they go out only by iMessage, which needs a Mac. Options that need a Mac are marked **(Mac)**.
+
 A reminder about a bill needs a due date. It doesn't need your inbox, calendar and notes. Start with the smallest source that answers your question, then check a practice brief before adding another.
 
 | I want Ruby to see… | Option | What to check |
 | --- | --- | --- |
-| Tasks | Todoist, Apple Reminders, TickTick or Hermes Kanban | Pick one. See [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections). |
-| Events | Apple Calendar through [Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac), or Google Calendar through Hermes | Leave out a calendar you can't reach. If a configured calendar fails, Ruby skips the whole check. |
-| Mail | Apple Mail on a Mac, or Gmail | Normally unread or flagged inbox mail from the last day. Gmail gives subjects only. Apple Mail also gives the message text, unless you turn `bodies` off. |
-| Bills you already opened | [Wider Apple Mail search](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#find-bills-youve-already-opened) | Off by default, Mac only. Reads subjects in English, so treat it as an extra net. Run its preview first to check your spam folder. |
-| Bills | A local bills file | Check dates and missing amounts. Ruby shows a missing amount rather than guessing. |
-| Notes | Obsidian, or Apple Notes on a Mac | Folders you don't map count as work. A full date written in a short note, such as "Expires 20 May 2027", can appear in a message. |
-| Weather and travel time | Open-Meteo, and Almanac or OpenStreetMap services | These send a location to that service. |
+| Tasks | Todoist, TickTick, Hermes Kanban or Apple Reminders (Mac) | Pick one. Kanban cards count as work. See [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections). |
+| Events | Google Calendar through Hermes, or Apple Calendar (Mac) through [Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac) | Leave out a calendar you can't reach. If a configured calendar fails, Ruby skips the whole check. |
+| Mail | Gmail, or Apple Mail (Mac) | Normally inbox mail from the last day. Gmail gives unread subjects only. Apple Mail gives unread or flagged mail from the accounts set up in that app (Google accounts there haven't been tested), with the message text unless you turn `bodies` off. |
+| Bills | A local bills file, plus dated tasks and calendar events. Ruby may also mention a bill it sees in new mail | Check dates and missing amounts. Ruby shows a missing amount rather than guessing. |
+| Bills you already opened | [Deeper mail search](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#find-bills-youve-already-opened) | Off by default. Works with Apple Mail (Mac) so far. With other mail, use the bills file or your task list. It reads subjects in English, so treat it as an extra net. Run its preview first to check your spam folder. |
+| Notes | Obsidian, or Apple Notes (Mac) | Folders you don't map count as work. A full date written in a short note, such as "Expires 20 May 2027", can appear in a message. |
+| Weather | Open-Meteo | Sends your location to that service. |
+| Travel times | Apple Calendar with Almanac (Mac) | Sends locations to Apple Maps, or to OpenStreetMap services if that fallback is on. Doesn't work with Google Calendar. |
 | Conversations with your other assistants | [Your main, `business`, `work` and `work-email` Hermes profiles if they exist, plus any you add](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#what-ruby-reads-from-your-chats) | Read-only: their conversations and memory notes. Telegram and Discord: direct messages only, unless you change that. Discord is off until you add it. Needs a Mac, or [Linux 6.2 or newer](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md#conversation-scan-and-live-stores). |
 | Background you hand over yourself | [Local context](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONTEXT.md) | Off by default. Check-ins can read it only with a model on this computer, and only if you turn that on. |
 

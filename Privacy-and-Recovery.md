@@ -9,9 +9,11 @@
 | Stop using a connection | [Disconnect it](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections#choose-one-in-ruby-controls). Ruby doesn't go back to an older setting by itself. |
 | Remove Ruby | [Uninstall](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/RECOVERY.md#7-uninstall). Ruby's records move to `ruby-archive/`. |
 
-### Put a standard Mac install on hold
+<a name="put-a-standard-mac-install-on-hold"></a>
 
-From the source folder:
+### Put Ruby on hold
+
+From the source folder on a Mac or a standard Linux install:
 
 ```sh
 HERMES_PY="$HOME/.hermes/hermes-agent/venv/bin/python"
@@ -20,7 +22,16 @@ HERMES_PY="$HOME/.hermes/hermes-agent/venv/bin/python"
 "$HERMES_PY" core/rubyctl.py status
 ```
 
-Add `--hermes-home <path>` to each command for another Hermes home. `unhold` ends the hold.
+On Windows, from the source folder in PowerShell:
+
+```powershell
+$HermesPy = "$env:LOCALAPPDATA\hermes\hermes-agent\venv\Scripts\python.exe"
+& $HermesPy core\rubyctl.py hold
+& $HermesPy core\rubyctl.py mode shadow
+& $HermesPy core\rubyctl.py status
+```
+
+In Docker, use the Python and Hermes folder from the [Linux guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md). Add `--hermes-home <path>` to each command for another Hermes home. `unhold` ends the hold.
 
 ### If Ruby stopped by itself
 
@@ -38,7 +49,7 @@ Practice mode isn't offline. Connected sources read real records. For a trial wi
 | Chat with Ruby | What you write, plus Ruby's recent open messages, including work ones. They go to the chat model set for the `ruby` profile in Hermes, which may be hosted. |
 | A Hermes model for check-ins | Check-in content, and daily messages if the host relay carries them. Work and local-only items, work mail and notes Ruby may only point to, items without a lane, patterns learned from work, items in which Ruby recognises a secret, and earlier messages that may hold work content or such a secret are left out. If Ruby still recognises a secret anywhere in a request, nothing is sent (`secret_detected`). The overnight run sends only with its own permission. Ruby treats every Hermes model as remote. You approve what is shared and the limits. |
 | Telegram or iMessage | The messages Ruby sends you, and the Telegram digest if you leave it on |
-| Missions with public research on | Requests to the public pages you allowed |
+| Prep work with public research on | Requests to the public pages you allowed |
 | The alert | One fixed line. The suggestion stays on this computer. |
 | Travel times or weather | Locations, to Apple Maps, OpenStreetMap services or Open-Meteo |
 | [Web lookups](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Suggestions-and-Web-Lookups#look-up-event-dates-on-the-web) | The words you approved and the page addresses |

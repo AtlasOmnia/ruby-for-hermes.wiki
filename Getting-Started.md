@@ -6,7 +6,7 @@ Extract it and open a terminal in the folder containing `core` and `demo`. Use t
 
 ### Mac and Linux
 
-You need Python 3.11 or newer. Check with `python3 --version`. The one Apple supplies can be older, and the demo then ends with `DEMO FAILED`.
+You need Python 3.11 or newer. Check with `python3 --version`. The one that comes with your system can be older, and the demo then ends with `DEMO FAILED`.
 
 ```sh
 python3 -B demo/sample_briefing.py --workdir "$(mktemp -d "${TMPDIR:-/tmp}/ruby-demo.XXXXXX")"
@@ -30,13 +30,13 @@ Installing `tzdata` needs a download. The test runs offline. **SMOKE OK** confir
 
 | Computer | Guide | Good to know |
 | --- | --- | --- |
-| Mac | [Quickstart](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/QUICKSTART.md) | Part A practises in a throwaway Hermes home. Part B sets up your real `ruby` profile. |
-| Linux or Docker | [Linux guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md) | Run the commands inside the container if Hermes lives there. Apple apps and iMessage need a Mac. |
 | Windows 11 | [Windows guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/WINDOWS.md) | A practice preview. Live messages and the Desktop page haven't been checked. |
+| Linux or Docker | [Linux guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md) | Run the commands inside the container if Hermes lives there. |
+| Mac | [Quickstart](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/QUICKSTART.md) | Part A practises in a throwaway Hermes home. Part B sets up your real `ruby` profile. |
 
 You need Hermes 1.0 or newer. Installing turns on Ruby's `ruby_feedback` plugin in the `ruby` profile, which can download files and update Hermes' own packages, even in a throwaway home.
 
-After installing you should see practice (`shadow`) mode and three paused jobs: Tick, Shadow digest and Dream. Nothing runs until you resume a job, and nothing is sent live until you switch to `pilot` yourself.
+After installing you should see practice (`shadow`) mode and three paused jobs: Tick (the regular check), Shadow digest (the evening digest) and Dream (the overnight run). Nothing runs until you resume a job, and nothing is sent live until you switch to `pilot` yourself.
 
 1. Install [Ruby Controls](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/controls/README.md#install--rollback) if you want the settings page.
 2. Open **Home**. It offers **Give Ruby a starting point**: your time zone, one goal, one topic to mention and one to leave alone. You can skip it.

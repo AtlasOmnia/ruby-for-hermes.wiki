@@ -24,15 +24,15 @@ If you don't reply, nothing changes. [How suggestions work](https://github.com/A
 
 ## Before a meeting: what should I bring?
 
-A calendar reminder tells you when to show up. [Prep work](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Missions) gives you the agenda, a checklist and what's still missing. You read it on Ruby's computer. Ruby doesn't email anyone or book anything.
+A calendar reminder tells you when to show up. [Prep work](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Prep-Work) gives you the agenda, a checklist and what's still missing. You read it on Ruby's computer. Ruby doesn't email anyone or book anything.
 
 ## Afternoon: what should reach my phone?
 
 | If you want… | Choose… |
 | --- | --- |
 | No messages while testing | Practice mode, paused jobs and no Telegram setup. |
-| The actual text in a private chat | [Telegram or iMessage](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging). |
-| A heads-up without the details | **Setup → Connections → Alert when a suggestion is waiting**. Anyone in that channel can see the alert, and it replaces Ruby's other messages. |
+| The actual text in a private chat | [Telegram, or iMessage (Mac)](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging). |
+| An alert without the details | **Setup → Connections → Alert when a suggestion is waiting**. Anyone in that channel can see the alert, and it replaces Ruby's other messages. |
 
 If a message helped, react with 👍 or reply "That was helpful". If it didn't, 👎 works too.
 
@@ -44,4 +44,4 @@ If a message helped, react with 👍 or reply "That was helpful". If it didn't, 
 
 ## Overnight
 
-If you turn on Ruby's overnight run, it sorts what it learned and ranks tomorrow's items. It sends nothing. An optional pass lists things you may want ready, and you mark each one useful or not under **Goals & routines → Routines**.
+If you turn on Ruby's overnight run, it sorts what it learned and ranks tomorrow's items. It sends nothing. Optional overnight ideas list things you may want ready, and you mark each one useful or not under **Goals & routines → Routines**.

@@ -1,17 +1,15 @@
-# Prep work (Missions)
-
 Use a reminder if you need a nudge to attend a meeting. Use prep work if you want an agenda summary and a checklist before you walk in. Everything here starts off, stays on Ruby's computer and sends, books or edits nothing.
 
 ## Two ways to use it
 
-| | Missions | Personal meeting briefs |
+| | Packets you ask for | Personal meeting briefs |
 | --- | --- | --- |
 | **You provide** | The sources, the event and a deadline | A 7-day permission |
 | **Ruby prepares** | A packet with a source for each fact | A short note before personal meetings in the next 72 hours, at most 3 new ones a day |
 | **Model** | Not needed | A local model |
 | **Set up in** | The terminal | **Goals & routines → Prep work** and the terminal |
 
-## What a Mission makes
+## What a packet contains
 
 | Kind | What you can review |
 | --- | --- |
@@ -26,7 +24,7 @@ Follow the [offline example with complete input files](https://github.com/AtlasO
 
 1. Create the practice workspace, choose the permitted category and register the agenda and event.
 2. Turn on local preparation and leave public research off.
-3. With `mission` and `WS` defined as in the example, check the timing, then run it:
+3. The commands use an older name, `mission`. With `mission` and `WS` defined as in the example, check the timing, then run it:
 
    ```sh
    mission --data-dir "$WS" preview
@@ -47,6 +45,6 @@ Follow the [offline example with complete input files](https://github.com/AtlasO
    "$HERMES_PY" core/rubyctl.py missions enable
    ```
 
-Work meetings are left out. Turning briefs off deletes the previews and leaves Missions alone.
+Work meetings are left out. Turning briefs off deletes the previews and leaves the rest of prep work alone.
 
 [Permissions, retention and stopping](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/MISSIONS.md)
