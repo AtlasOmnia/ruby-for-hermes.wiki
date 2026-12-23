@@ -2,46 +2,66 @@
 
 | Goal | Action |
 | --- | --- |
-| Take a break | Choose **Home → Pause Ruby** and a duration. **Rest of today** also cancels pending questions after confirmation. |
-| Store proposed reminders instead of sending them | Switch to `shadow`. A configured evening digest can still post to Telegram and the chat gateway can still reply. |
-| Stop regular checks from acting and suppress the shadow digest | Set `hold` and verify `hold: ON`. |
-| Stop scheduled work | Pause the Ruby jobs by ID, including the optional Mission job if registered. Review the gateway and Mission permissions separately. |
-| Stop using a task source, model or inbox notifications (`main`) | Disconnect it in [Setup → Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections), or run `rubyctl.py providers disconnect <tasks\|model\|messages\|all>` or `rubyctl.py notices disconnect --revision <REV>` with the revision `notices status` shows. Disconnecting holds that role. Ruby doesn't switch back to an older setting on its own. |
+| Take a break | **Home → Pause Ruby** and a duration, or `pause 2h` in Ruby's chat. **Rest of today** also cancels pending questions. |
+| Store messages instead of sending them | Switch to `shadow` (practice). The evening digest can still post to Telegram, and the chat can still reply. |
+| Stop checks and the digest | Set `hold` and check for `hold: ON`. |
+| Stop scheduled work completely | [Pause the jobs by ID](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/RECOVERY.md#4-pause-the-scheduled-jobs). If you use the check monitor, turn it off first. |
+| Stop using a connection | [Disconnect it](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections#choose-one-in-ruby-controls). Ruby doesn't go back to an older setting by itself. |
+| Remove Ruby | [Uninstall](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/RECOVERY.md#7-uninstall). Ruby's records move to `ruby-archive/`. |
 
 ### Put a standard Mac install on hold
 
-From the release folder, for the default Hermes home only:
+From the source folder:
 
 ```sh
 HERMES_PY="$HOME/.hermes/hermes-agent/venv/bin/python"
 "$HERMES_PY" core/rubyctl.py hold
 "$HERMES_PY" core/rubyctl.py mode shadow
 "$HERMES_PY" core/rubyctl.py status
-"$HERMES_PY" core/rubyctl.py firewall status
 ```
 
-For a throwaway home, append `--hermes-home "$SANDBOX/hermes"` to **each** command, using the same shell and path as setup. Check the target before making changes.
+Add `--hermes-home <path>` to each command for another Hermes home. `unhold` ends the hold.
 
-If Ruby put itself on hold, investigate the recipient, duplicate delivery or privacy warning before using `unhold`. Don't remove a service stop just to make a message go through.
+### If Ruby stopped by itself
 
-### What leaves the computer (Beta 7 preview)
+- **On hold:** it does this after a wrong recipient, a duplicate or a privacy problem. Find out why before using `unhold`.
+- **Back in practice mode:** fewer than half of at least 15 rated messages were useful. Switch back with `mode pilot` when you're ready.
+- **Service stop:** an iMessage went out as SMS, so Ruby stopped all sending. `unhold` doesn't clear this. [How to clear it](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/RECOVERY.md#3-imessage-service-stop)
 
-Practice mode is not an offline guarantee. Connected sources can read real records. For a trial without account access, use the [scripted demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started).
+## What leaves your computer
 
-- **Hermes model.** Ruby treats every Hermes model route as remote, even on localhost, because a local server can forward requests. You confirm the provider, endpoint, what is shared and the cost limits. WORK and local-only content is never sent. Disconnecting or revoking the model withdraws Ruby's permission. `rubyctl.py providers rollback router` restores your earlier `router.json`.
-- **Inbox notifications.** Only the fixed alert text goes to the home channel. The suggestion itself stays in Ruby's local store.
-- **Local context.** Imported items stay on this computer. Back up the **whole** `context/` folder, including `.tombstone-key`: once you have deleted an item, Ruby refuses a store without its key rather than forget the deletion. Uninstalling moves `context/` into `ruby-archive/`, where expiry and deletion no longer reach it.
+Practice mode isn't offline. Connected sources read real records. For a trial without accounts, use the [demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started).
 
-- **Plan titles.** Work titles in messages are protected by default. Calendar titles are a separate setting. Check [both settings](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/morning-plans.md) before sharing a screen, calendar or lock-screen preview.
+| If you use… | What leaves |
+| --- | --- |
+| A local model for check-ins | Nothing, as long as that server doesn't forward requests |
+| Chat with Ruby | What you write, plus Ruby's recent open messages, including work ones. They go to the chat model set for the `ruby` profile in Hermes, which may be hosted. |
+| A Hermes model for check-ins | Check-in content, never work or local-only items. Ruby treats every Hermes model as remote. You approve what is shared and the limits. |
+| Telegram or iMessage | The messages Ruby sends you, and the Telegram digest if you leave it on |
+| Missions with public research on | Requests to the public pages you allowed |
+| The alert | One fixed line. The suggestion stays on this computer. |
+| Travel times or weather | Locations, to Apple Maps, OpenStreetMap services or Open-Meteo |
+| [Web lookups](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Suggestions-and-Web-Lookups#look-up-event-dates-on-the-web) | The words you approved and the page addresses |
+| The check monitor | One fixed line when checks stop |
+
+Ruby collects no analytics. [The full list](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/SECURITY.md#network-access)
+
+### Work and private items
+
+- Work text goes out by iMessage only, and check-ins never send it to a Hermes model. Notes and calendars you don't map count as work.
+- Work task names in day-plan messages are hidden by default. Calendar titles have [their own setting](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/morning-plans.md#choose-where-names-can-appear).
+- Ruby blocks messages that seem to hold a password or key. It can miss some, so replace real values before sharing a report.
+
+### Local context
+
+Items you [import yourself](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONTEXT.md) stay on this computer. Back up the **whole** `context/` folder, including `.tombstone-key`. Once you've deleted an item, Ruby refuses a store without its key. Uninstalling moves the folder into `ruby-archive/`, where expiry and deletion no longer reach it.
 
 ### Keep demo and real data apart
 
-A strict synthetic or demo workspace rejects production sources, including Almanac's Calendar, Reminders and travel. Once the database is bound, changing the environment or removing the policy can hold checks. Restore the matching policy or start a fresh workspace. Don't reuse a demo database for real reminders.
+A workspace marked as demo or synthetic refuses real sources and never sends. You can't switch it to real use later, so start a new workspace instead. [How to mark one](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#keeping-demo-data-apart-opt-in)
 
-In Beta 7, **Setup → Practice watches → Revoke** stops the fictional checks and clears active practice evidence. This isn't a way to disconnect a real account.
+### Go back to an earlier version
 
-### Going back to Beta 5 from main
+Follow [Recovery](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/RECOVERY.md#6-go-back-to-an-earlier-ruby-version). An older Ruby can refuse newer settings and pause its checks, so read the [changelog](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/CHANGELOG.md) for the versions you're crossing first.
 
-Beta 5's `rubyctl.py` refuses to upgrade over an install from `main`, because the install includes the `ruby_model` plugin, and changes nothing. Run `rubyctl.py uninstall` from the `main` checkout before installing Beta 5. Keep the `ruby-archive/` folder that uninstall creates. Beta 5 has no local context feature.
-
-Before downgrading, review [Mission rollback](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/MISSIONS.md#stopping-and-rolling-back), [Recovery](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/RECOVERY.md) and the [plugin rollback notes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HERMES-MODEL.md#install-upgrade-verify-and-uninstall-pack9). For a suspected vulnerability, follow the [private reporting policy](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/SECURITY.md) rather than posting logs publicly.
+For a suspected vulnerability, use the [private reporting policy](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/SECURITY.md#reporting-a-vulnerability) rather than posting logs publicly.

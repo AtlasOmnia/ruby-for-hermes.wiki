@@ -1,28 +1,35 @@
 ## Start with one useful source
 
-A reminder about a bill needs a due date. It doesn't need access to your inbox, calendar and entire notes collection. Start with the smallest source that answers your question, then check a practice brief before adding another.
+A reminder about a bill needs a due date. It doesn't need your inbox, calendar and notes. Start with the smallest source that answers your question, then check a practice brief before adding another.
 
 | I want Ruby to see… | Option | What to check |
 | --- | --- | --- |
-| Tasks | Todoist, or Apple Reminders via [Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac). In the Beta 7 preview: Hermes Kanban in **Setup → Connections → To-do list** | The hosted Todoist connector is read-only. Kanban is read-only and counts as WORK. Saving a task choice switches off the older Todoist and Reminders collectors. |
-| Events | Google Calendar via Hermes, or Apple Calendar via Almanac | Omit an unavailable calendar. A configured calendar that fails can skip the entire check. |
-| Mail | Apple Mail index by default, or the optional Gmail connector | Connecting Gmail does not turn on the proactive Google brief. |
-| Notes | Obsidian or Apple Notes | Use Obsidian on Linux. Declare file sources under a strict firewall policy. |
-| Bills | A local bills file | Check dates and missing amounts before relying on totals. |
-| Background context (`main`) | Items or conversation summaries you import with `rubyctl.py context` | Off by default and stored locally. Conversation summaries are for your review only. |
+| Tasks | Todoist, Apple Reminders, TickTick or Hermes Kanban | Pick one. See [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections). |
+| Events | Apple Calendar through [Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac), or Google Calendar through Hermes | Leave out a calendar you can't reach. If a configured calendar fails, Ruby skips the whole check. |
+| Mail | Apple Mail on a Mac, or Gmail | Normally unread or flagged inbox mail from the last day. Gmail gives subjects only. Apple Mail also gives the message text, unless you turn `bodies` off. |
+| Bills you already opened | [Wider Apple Mail search](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#find-bills-youve-already-opened) | Off by default, Mac only. Reads subjects in English, so treat it as an extra net. Run its preview first to check your spam folder. |
+| Bills | A local bills file | Check dates and missing amounts. Ruby shows a missing amount rather than guessing. |
+| Notes | Obsidian, or Apple Notes on a Mac | Folders you don't map count as work. A full date written in a short note, such as "Expires 20 May 2027", can appear in a message. |
+| Weather and travel time | Open-Meteo, and Almanac or OpenStreetMap services | These send a location to that service. |
+| Conversations with your other assistants | [Up to four Hermes profiles](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#use-your-own-hermes-profile-names) | Read-only. Needs a Mac, or [Linux 6.2 or newer](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md#conversation-scan-and-live-stores). |
+| Background you hand over yourself | [Local context](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONTEXT.md) | Off by default. Check-ins can read it only with a model on this computer, and only if you turn that on. |
 
-[Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections) explains what you can choose in Setup and what needs separate configuration. Before saving a task or model choice, note that this stops the morning brief and overnight dream in this preview.
+Most of these are set in `collectors.json` in Ruby's data folder. Start from the [example files](https://github.com/AtlasOmnia/ruby-for-hermes/tree/main/core/config) and remove the sections you don't use.
 
-Use the [configuration examples](https://github.com/AtlasOmnia/ruby-for-hermes/tree/main/core/config), the [connector guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md) and, on `main`, the [provider guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md). Hosted connectors are experimental. The optional Google brief shows Gmail and primary-calendar counts in a private terminal on macOS or Linux. It reads live accounts even in practice mode. It does not send a chat message.
+There's also a [private Google brief](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md#google-proactive-brief-beta-4-opt-in-off-by-default) that shows Gmail and calendar counts in your own terminal on a Mac or Linux. It sends no chat message.
 
-### Does Ruby use my Hermes chat model?
+## Which model does Ruby use?
 
-Not unless you set it up. There is no automatic fallback between models, and none to a cloud service.
+None until you set one up. Ruby never switches to another model by itself, and never falls back to a cloud service.
 
-| Model option | Available in | Limits |
+| Option | Good for | Limits |
 | --- | --- | --- |
-| llama.cpp router (default) | Beta 5 and `main` | Needs `GET /models`, `GET /slots` and `POST /v1/chat/completions`. A server that only supports chat completions may appear offline. |
-| [OpenAI-compatible client](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LOCAL-INFERENCE.md) (`"client": "openai-local"`) | `main` only | Only a server at `http://127.0.0.1:<port>`, such as LM Studio, Ollama or vLLM. It can't prove the server is idle, so regular check-ins, the overnight dream and scan recovery do no model work with it. Tested with synthetic fixtures only. |
-| [Ruby profile's Hermes model](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HERMES-MODEL.md) | `main` only | Choose **Setup → Connections → Ruby's thinking**. Enable the `ruby_model` plugin and its trust settings yourself, then grant permission with `rubyctl.py providers permit`. Treated as remote even on localhost, with daily limits and a cost cap. WORK and local-only content, including Kanban cards, is never sent. Only regular check-ins use it. Tested against a synthetic local endpoint, not a live provider. |
+| **llama.cpp router** (default) | Everything Ruby does | Needs `GET /models` and `POST /v1/chat/completions`, plus `GET /slots` so Ruby can see when it's busy. |
+| **[Ollama, LM Studio or a similar local server](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LOCAL-INFERENCE.md)** (`"client": "openai-local"`) | Regular check-ins, daily messages, reading conversations and mail, and look-up questions | Must run at `http://127.0.0.1:<port>`. A very full day can make the morning brief fail. Ruby can't tell whether the server is busy, so the overnight run uses it only if you [allow it](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LOCAL-INFERENCE.md#let-the-overnight-dream-use-this-server). Ollama was tried once with invented data. LM Studio hasn't been tried. |
+| **[Your Hermes model](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HERMES-MODEL.md)** | Regular check-ins, and the overnight run with its own permission | Counts as remote, even on this computer. You approve what is shared, daily limits and a cost cap. Check-ins never send it work or local-only items. Not tested with a live provider. Choosing it [stops some features](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections#before-you-switch). |
 
-If you have no model, try the [scripted demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started). A regular practice check can record that no model was available. Increasing the support level won't fix connectivity.
+Pick a local model that answers without a long thinking step, and give Ollama a larger context than its default. The [recipes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LOCAL-INFERENCE.md#recipes-for-ollama-and-lm-studio) have the settings.
+
+**Does Ruby write to you in another language?** Its wording checks read only English. To get a short English reminder instead of check-in wording they can't read, set [`english_only`](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#beta-113-changes).
+
+No model yet? Try the [scripted demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started). Raising the level won't fix a model that Ruby can't reach.

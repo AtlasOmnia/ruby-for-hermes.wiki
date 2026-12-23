@@ -1,31 +1,52 @@
-## Prepare for a decision before it's due
+# Prep work (Missions)
 
-Use a reminder if you need a nudge to attend a meeting. Use a Mission if you need an agenda summary and a checklist before you walk in. Missions start disabled, including on upgrade.
+Use a reminder if you need a nudge to attend a meeting. Use prep work if you want an agenda summary and a checklist before you walk in. Everything here starts off, stays on Ruby's computer and sends, books or edits nothing.
 
-In Beta 7, look under **Goals & routines → Prep work** in the Ruby profile. Setup happens on the computer running Ruby, not in that panel. If the section is missing, check that [Ruby Controls](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/controls/README.md) and Ruby are compatible. Review the permissions there before turning preparation on.
+## Two ways to use it
 
-| Kind | What you can review locally |
+| | Missions | Personal meeting briefs |
+| --- | --- | --- |
+| **You provide** | The sources, the event and a deadline | A 7-day permission |
+| **Ruby prepares** | A packet with a source for each fact | A short note before personal meetings in the next 72 hours, at most 3 new ones a day |
+| **Model** | Not needed | A local model |
+| **Set up in** | The terminal | **Goals & routines → Prep work** and the terminal |
+
+## What a Mission makes
+
+| Kind | What you can review |
 | --- | --- |
-| Meeting | Agenda, participants and a checklist in agenda order |
+| Meeting | The agenda, participants and a checklist in agenda order |
 | Conference | Session choices, conflicts, a day plan and two unsent introductions |
 | Deadline | Overdue, upcoming and undated requirements, plus a checklist |
 | Comparison | Evidence by goal, costs, trade-offs and a recommendation |
 
 ### First example: a renewal meeting
 
-Follow the [offline example with complete input files](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/MISSIONS.md#worked-example-a-meeting-brief-fully-offline). Use a fictional agenda and a future decision deadline. A **catalog** says what Ruby may read. An **event** says what to prepare and by when.
+Follow the [offline example with complete input files](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/MISSIONS.md#worked-example-a-meeting-brief-fully-offline). A **catalog** says what Ruby may read. An **event** says what to prepare and by when.
 
-1. Create the synthetic workspace, select the permitted category and register the agenda and event. Setup alone leaves Missions off.
-2. Enable local preparation with public research off. Use the current revision and the confirmation shown in your own terminal.
-3. With `mission` and `WS` defined as in the example, check timing before running:
+1. Create the practice workspace, choose the permitted category and register the agenda and event.
+2. Turn on local preparation and leave public research off.
+3. With `mission` and `WS` defined as in the example, check the timing, then run it:
 
-```sh
-mission --data-dir "$WS" preview
-mission --data-dir "$WS" run-once
-```
+   ```sh
+   mission --data-dir "$WS" preview
+   mission --data-dir "$WS" run-once
+   ```
 
-`not_yet` means the preparation window hasn't opened. The default window starts less than 72 hours before the decision deadline. Ruby won't start later than 15 minutes before it. `outside_hours` means check your active hours too.
+   `not_yet` means it's too early. The default window opens less than 72 hours before the deadline and closes 15 minutes before it. `outside_hours` means check your active hours. `insufficient_evidence` means the sources don't hold enough for a useful packet.
+4. Open the packet as the guide shows. Compare facts with **Sources**, then read **Missing evidence** before relying on the recommendation.
 
-4. Open the packet using the guide's inspection step. Compare cited facts with **Sources**, then check **Missing evidence** and **Uncertainties and conflicts** before relying on the recommendation.
+## Turn on meeting briefs
 
-Preparing a packet doesn't book, send or edit anything. Scheduled runs need a separate job. An optional executor needs separate approval to change an existing Todoist task. [Permissions, retention and revocation](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/MISSIONS.md)
+1. [Set up the local model and sources](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/BETA8.md) for briefs. This model setting is separate from Ruby's usual one.
+2. Open **Goals & routines → Prep work → Personal meeting briefs** and approve seven days. It doesn't renew by itself.
+3. Turn on the schedule. Approving briefs doesn't start it:
+
+   ```sh
+   "$HERMES_PY" core/rubyctl.py missions status
+   "$HERMES_PY" core/rubyctl.py missions enable
+   ```
+
+Work meetings are left out. Turning briefs off deletes the previews and leaves Missions alone.
+
+[Permissions, retention and stopping](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/MISSIONS.md)

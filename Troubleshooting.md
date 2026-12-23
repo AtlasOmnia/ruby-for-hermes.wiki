@@ -1,28 +1,65 @@
 ## Ruby is quiet. Is something broken?
 
-In the Beta 7 preview, open **Home → For you**, then **Setup → Is everything working?** Check the line for the problem you're seeing. **Not known** means Ruby can't tell, not that everything is fine. If a connection is missing, [check the Ruby profile and available options](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections).
+Open **Home → For you**, then **Setup → Is everything working?** **Not known** means Ruby can't tell, not that everything is fine. A check can also run correctly and decide there's nothing worth saying.
 
-For more detail, run `rubyctl.py status` using the same Hermes Python and home as installation. Check the profile, mode, hold state and job IDs before changing anything. A check can run successfully and decide there's nothing useful to say.
+For more detail, run `"$HERMES_PY" core/rubyctl.py status` with the same Hermes Python and home as when you installed it. Check the mode, hold and jobs before changing anything.
+
+### No messages
 
 | Symptom | First check |
 | --- | --- |
-| `profile 'ruby' does not exist` | The temporary home needs `profiles/ruby` before the dry run. [Start here](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started). |
-| `redirected Hermes home` | Use `pwd -P` as in the practice example to resolve the physical path. |
-| `plugin enable failed` or `VERIFY FAILED` | Leave jobs paused. Review the partial-install instructions in [Quickstart](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/QUICKSTART.md) before trying again. |
-| Chat works but reminders don't | Check job state and `shadow` versus `pilot`, then model, sources and active hours. [Messaging](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) |
-| **Save** is unavailable | Wait for Ruby to check the draft. Fix any issue the bar describes or choose **Undo changes**. Connections and Prep work have separate confirmations. |
-| No practice watches | These require a strict synthetic profile in shadow mode. Opting in doesn't start a feed. [How the examples work](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-7-Preview) |
-| No morning brief | Check `rubyctl.py rhythm status`. Daily Rhythm starts off. A failed calendar read can also skip the check. On `main`, Daily Rhythm doesn't run while a task, model or private messaging choice is saved. A day plan is a separate proposal, not part of the brief. |
-| Checks arrive at unexpected hours | Compare your schedule with Ruby's time zone (New York unless you changed it), including daylight saving changes. After changing the zone on `main`, run `rubyctl.py reschedule --dry-run`, `reschedule` and `verify`. [Time zone](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls) |
-| Model shows `offline` | For the default client, verify all three [router endpoints](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models), not just chat completions. |
-| `provider:model:host_capability_missing` (`main`) | The `ruby_model` plugin isn't enabled for the Ruby profile, or failed to load. `rubyctl.py status` names the missing step, such as trust settings. |
-| `provider:<role>:…` holds (`main`) | A saved choice can't be used as chosen. Ruby never substitutes another provider. Check `rubyctl.py providers status`, then choose again or disconnect. |
-| `providers status` offers nothing (`main`) | Run it with `HERMES_HOME`, `PYTHONPATH` and Hermes' Python as shown in the [provider guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md#command-line). |
-| `notices status` shows no options (`main`) | Ruby offers only a platform whose single home channel Hermes resolves exactly. Threads, named destinations and relays aren't offered. |
-| `held` or a firewall error | Check the hold reason and workspace binding. [Recovery steps](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery) |
-| `stale_revision` on a Mission | Read current status and review changes from other windows before resubmitting. |
-| Todoist change says “Not done” | Check the task in Todoist before acting. Ruby couldn't verify the result and won't automatically repeat the write. |
+| Chat works but reminders don't | Are the jobs resumed? Is the mode `pilot` rather than `shadow`? Then check the model, sources and active hours. [Messaging](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) |
+| No morning brief | Run `rubyctl.py rhythm status`. Daily messages start off, and [some connection choices stop them](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections#before-you-switch). |
+| Messages stopped by themselves | Ruby may have [paused or returned to practice mode](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery#if-ruby-stopped-by-itself). `status` shows which. |
+| Reminders held without iMessage | A work item in the check holds the whole message. Check your privacy categories. |
+| No checks at all | A calendar Ruby can't read stops the whole check. Fix it or leave it out. |
+| Much quieter at Max | Max asks its model only when something relevant changed or three hours have passed. To look sooner, set [`max_silence_h`](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#beta-114-changes). |
+| Checks at odd hours | Compare the schedule with Ruby's time zone, then [reschedule](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls#use-your-own-time-zone). |
+| No day suggestions or web lookups | Both need Active or higher and Todoist changes at `ask`. [What else they need](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Suggestions-and-Web-Lookups) |
 
-### Reporting a reproducible problem
+**Want to know when Ruby stops?** Turn on the check monitor. It sends one alert to a Hermes home channel if scheduled checks stop running:
 
-Include the release tag or `main` commit, host OS, container or native install, practice or live mode, expected result and a short sanitized error. Try fictional data first. Remove names, identifiers, private paths, message text and credentials. [Search existing issues](https://github.com/AtlasOmnia/ruby-for-hermes/issues) or read [Contributing](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/CONTRIBUTING.md).
+```sh
+"$HERMES_PY" core/rubyctl.py monitor enable --to telegram
+"$HERMES_PY" core/rubyctl.py monitor test
+```
+
+It can't tell you that the computer is off, asleep or offline. [What it can't detect](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#get-an-alert-when-checks-stop)
+
+### Installing and updating
+
+| Symptom | First check |
+| --- | --- |
+| `DEMO FAILED` or a `TypeError` in an example | Run `python3 --version`. Ruby needs 3.11 or newer. |
+| `profile 'ruby' does not exist` | Create it with `hermes profile create ruby`. |
+| `redirected Hermes home` | The path goes through a symbolic link. Use the real one from `pwd -P`. |
+| `plugin enable failed` | Leave the jobs paused and follow the partial-install steps in the [Quickstart](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/QUICKSTART.md). |
+| `VERIFY FAILED: profile job count` | The files are installed. [Move jobs you added yourself](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#if-verify-fails-after-an-upgrade). |
+| Controls refuses with `target_exists` | Move the old plugin folder out first. [Upgrading](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#upgrading) |
+
+### Connections and models
+
+| Symptom | First check |
+| --- | --- |
+| Model shows `offline` | For llama.cpp, check its [endpoints](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models#which-model-does-ruby-use). For Ollama or LM Studio, set `"client": "openai-local"`. |
+| Replies are refused as `invalid_output` | Often a thinking model that ran out of room, or too small a context. [Recipes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LOCAL-INFERENCE.md#recipes-for-ollama-and-lm-studio) |
+| `data_use_restricted` | Your Google account doesn't allow Ruby's reader. [What to do](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md#if-google-reads-fail-with-data_use_restricted) |
+| `provider:model:host_capability_missing` | The `ruby_model` plugin isn't enabled for the Ruby profile. `rubyctl.py status` names the missing step. |
+| `provider:<role>:…` | A saved choice can't be used. Run `rubyctl.py providers status`, then choose again or disconnect. |
+| `providers status` offers nothing | Run it with the [environment shown here](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md#command-line). |
+| `notices status` shows no options | Hermes must have one exact home channel for that platform. Threads and relays aren't offered. |
+
+### Settings and actions
+
+| Symptom | First check |
+| --- | --- |
+| **Save** is unavailable | Wait for Ruby to check the changes. Fix what the bar describes or choose **Undo changes**. |
+| Goals or topics are turned off | [Turn them on](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#turn-goals-and-topics-on-or-off). |
+| `held` or a firewall error | Check the hold reason. [Recovery steps](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery) |
+| `stale_revision` in Prep work | Reload and review changes made in another window. |
+| Todoist change says "Not done" | Check the task in Todoist. Ruby couldn't confirm the change and won't repeat it. |
+| A reminder has the wrong date | Check the original. Ruby's date checks read English and can miss context. |
+
+### Report a problem
+
+Include the version or `main` commit, your operating system, practice or live mode, what you expected and a short error. Try fictional data first. Remove names, identifiers, private paths, message text and credentials. [Search existing issues](https://github.com/AtlasOmnia/ruby-for-hermes/issues) or read [Contributing](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/CONTRIBUTING.md).

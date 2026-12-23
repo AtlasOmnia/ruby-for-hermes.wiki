@@ -1,52 +1,61 @@
-## Chat and scheduled reminders are separate
+## Ways Ruby can reach you
 
-**[Beta 10.3 feedback](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.3-Preview):** React or reply directly to a supported message. For generic notices, use **Home → Feedback → Review outputs** in Controls. No command is required.
-
-A reply to `/help` proves the bot can chat. It doesn't prove Ruby has a usable source, a working model or permission to send a scheduled reminder.
-
-| Option | What it delivers | Replies |
+| Option | What arrives | Replies |
 | --- | --- | --- |
-| Telegram (Beta 5 and `main`) | Ruby's personal reminders in a private chat with your own bot | Fixed reply words such as `done`, `skip` and `go` |
-| iMessage (Beta 5 and `main`) | WORK and personal reminders, with the separate `ruby_imsg` plugin | As above |
-| Inbox notifications (Beta 7 preview) | One fixed alert in a Hermes home channel. You read the suggestion locally. | None. Replies and reactions approve nothing. |
-| Discord, Matrix, Signal private chat | Not available yet | — |
+| **Telegram** | Personal reminders in a private chat with your own bot | Yes |
+| **iMessage** | Personal and work reminders, with a separate `ruby_imsg` Mac plugin that isn't included | Yes |
+| **Alert in a Hermes home channel** (Discord, Matrix, WhatsApp and others) | One fixed line. You read the suggestion on Ruby's computer | No |
+| **[Host relay](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HOST-RELAY.md)** | Ruby's text, delivered by another assistant that already has a private chat with you | Ratings and some answers, no approvals |
 
-We tested the connection choices in Ruby Controls with fictional data. These tests did not send live messages. See the [connector notes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md) for separate read-only checks.
+Ruby can't yet send its own text to a private Discord, Matrix, Signal or WhatsApp chat. [Why](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CHANNEL-ADAPTERS.md)
 
-### Personal reminders with Telegram on a Mac host
+A reply to `/help` proves the bot can chat. It doesn't prove Ruby has a source, a model or permission to send reminders.
 
-1. Complete [Quickstart Part B through step 3](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/QUICKSTART.md). Keep jobs paused. Use a dedicated bot and start a private conversation with it.
-2. Follow [Connect your phone](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#connect-your-phone) to set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_HOME_CHANNEL` and `TELEGRAM_ALLOWED_USERS` in `~/.hermes/profiles/ruby/.env`. The home channel is the destination. Allowed users control who can reply. Use your numeric ID for the private chat, not a username or bot ID.
-3. Run `hermes -p ruby gateway status`. If no Ruby gateway is running, start it with `hermes -p ruby gateway run`. Don't start a second copy. Test `/help` in the private chat.
-4. Check practice results and your intended recipient. Follow Quickstart steps 4–5 to resume selected jobs and separately opt into live reminders. **Keep the digest paused unless you want a Telegram summary even in practice mode.**
+### Set up Telegram
 
-### Inbox notifications through Hermes (Beta 7 preview)
+1. Finish [Quickstart Part B through step 3](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/QUICKSTART.md) and keep the jobs paused. Create a bot just for Ruby and open a private chat with it.
+2. Follow [Connect your phone](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#telegram-start-with-a-private-chat) to put the bot token, your chat ID and your user ID in `~/.hermes/profiles/ruby/.env`.
+3. Run `hermes -p ruby gateway status`. If nothing is running, start it with `hermes -p ruby gateway run`. Don't start a second copy. Send `/help` in the private chat.
+4. Check practice results, then resume the jobs you want and switch to live messages, as in Quickstart steps 4 and 5.
 
-For an eligible destination already connected to the Ruby profile, including a supported WhatsApp or WhatsApp Cloud home chat, Hermes can post **“Ruby has a suggestion. Open Ruby to review it.”** No extra plugin or bot token is needed.
+**Keep the digest paused** unless you want a summary in Telegram. It can post even in practice mode.
 
-1. Open **Setup → Connections → Alert when a suggestion is waiting**, select **Change**, choose a platform, then **Review choice**. Check the home channel before selecting **Confirm**. From a terminal, `"$HERMES_PY" core/rubyctl.py notices status` shows the options and the exact `select` command.
-2. Read the suggestions themselves on the Ruby computer with `"$HERMES_PY" core/rubyctl.py notices review`.
+### Get an alert instead
 
-Before you choose it:
+Hermes can post **"Ruby has a suggestion. Open Ruby to review it."** to a home channel you already use.
 
-- **It isn't private delivery.** A home channel can be a group, and everyone there can see that you received an alert. Ruby gets no delivery receipt.
-- **It replaces other proactive messages**, including the digest, while selected. Don't choose it if you rely on those.
-- **WORK suggestions and action proposals are excluded.** Replies and reactions approve nothing.
-- **Nothing is handed over** in practice mode or while Ruby's jobs are paused.
-- **Disconnecting holds delivery.** It doesn't switch back to Telegram. A notice already handed to Hermes may still arrive. A changed home channel needs a new selection.
+1. Open **Setup → Connections → Alert when a suggestion is waiting**, select **Change**, choose a platform and check the channel before you **Confirm**.
+2. Read suggestions on Ruby's computer with `"$HERMES_PY" core/rubyctl.py notices review`.
 
-Only offline tests with stand-in chat adapters have exercised this; delivery through a live gateway hasn't been verified. [Inbox notifications guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md#inbox-notifications-through-hermes)
+- A home channel can be a group, and everyone there sees the alert.
+- **It replaces Ruby's other messages**, including the morning brief and digest.
+- Only personal suggestions trigger it. Work and business items, questions and offers to change something don't.
+- **There's no way back yet.** Turning the alert off doesn't bring Telegram or iMessage reminders back.
+- Nothing is sent in practice mode or while Ruby's jobs are paused.
+- WhatsApp's linked-device bridge is unofficial and can get an account banned. WhatsApp Cloud follows Meta's business rules. [WhatsApp details](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/INTEGRATIONS.md#where-should-ruby-alert-me)
 
-### Discord, Matrix and Signal
+### Reply to Ruby
 
-Ruby can't use these for private reminders yet. Hermes doesn't yet let Ruby's scheduled check send through a gateway or confirm that a chat has only you in it, so **Setup → Connections → Where Ruby texts you** offers no private messaging option. [Why](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CHANNEL-ADAPTERS.md)
+Reply directly to the message you mean.
 
-### Reply in context
+| Reply | What it does |
+| --- | --- |
+| `go` | Accepts that offer or plan. A late `go` applies only to what is still possible |
+| `done`, `skip`, `later`, `+30` | Answers a check-in, and updates that block if you accepted the day plan |
+| `tomorrow` | Moves the task to tomorrow in Todoist, if you accepted the day plan and set up `ruby-hands` |
+| `undo` | Undoes a task change, within 24 hours |
+| `stop`, `stop today`, `pause 2h`, `resume` | Controls interruptions |
 
-In the Beta 7 preview, the brief and the plan are separate. Reply `go` directly to the plan only if you want Ruby to put the proposed blocks on your Ruby calendar. A late approval applies only to unchanged blocks that haven't started. [Plan and title privacy](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/morning-plans.md)
+A plain "yes" doesn't mark a task done, and `done` doesn't complete it in Todoist. If you don't answer a check-in for an accepted plan, Ruby can move that block later the same day.
 
-Reply `go` to accept an offer. Reply `done` or `skip` to its check-in. A plain `yes` doesn't mark a task done. Use `pause 2h`, `stop today` or `resume` to manage interruptions. Don't assume a check-in updated an external task manager.
+### Tell Ruby what helped
+
+React with 👍 or 👎, or reply "That was helpful" or "too much". If your channel can't do that, open **Ruby Controls → Home → Feedback → Review outputs** and choose **Useful** or **Not useful**.
+
+![Feedback history with fictional reminders](https://raw.githubusercontent.com/AtlasOmnia/ruby-for-hermes/main/docs/images/feedback-preview.png)
+
+Ruby stores the rating, not your sentence. A rating never approves an action. If you keep rating a daily message as unhelpful, Ruby pauses it. Silence after a confirmed delivery counts as slightly positive. [How feedback works](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/INTEGRATIONS.md#was-a-suggestion-helpful)
 
 ### Work reminders
 
-Any WORK item makes the whole message iMessage-only. Without a verified binding, Ruby holds it rather than routing it to Telegram or an inbox notification. The separate `ruby_imsg` plugin isn't included. Signing into Messages alone isn't enough. Never post conversation identifiers, tokens or `.env` contents in an issue.
+Anything involving work goes by iMessage only. Without a checked iMessage connection, Ruby holds the whole message, even if it also covers personal items. Signing in to Messages isn't enough. Never post conversation identifiers, tokens or `.env` contents in an issue.

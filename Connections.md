@@ -1,44 +1,67 @@
 # What should I connect?
 
-For the [sample brief](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started), **nothing**. For your own reminders, start with one question: “What's due today?” Try a local bills file before giving Ruby access to mail. If you already use a task list, check one familiar due date against the original.
-
-For today’s unfinished TickTick tasks, see [Beta 10.4: TickTick](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.4-Preview).
-
-For Gmail, Todoist, TickTick backups, iPhone Reminders and WhatsApp, see [Beta 10.3: Integrations & Feedback](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-10.3-Preview).
+For the [sample brief](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started), **nothing**. For your own reminders, start with one question: "What's due today?" If you already use a task list, connect it and check one familiar due date against the original. Add another source only when you miss something.
 
 ## Choose the smallest option that helps
 
-| I want… | Where to start | What it can and cannot do |
+| I want… | Where to set it up | What it can and cannot do |
 | --- | --- | --- |
-| My Hermes tasks | **Setup → Connections → To-do list** | Hermes Kanban appears if the Ruby profile has the `kanban` toolset. Read-only. Cards count as work (WORK), not personal tasks. Choosing it stops Ruby reading the older Todoist and Reminders sources. It doesn't enable day plans or task edits. |
-| Todoist, Google Calendar or Gmail | [Hosted readers](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md), configured separately | Experimental reads, not permission to edit tasks or send mail. The ordinary Gmail reader sees unread inbox subjects, not bodies. Google Calendar can include titles and locations. The privacy category applies to the whole account: choose `work` for mixed or sensitive accounts to keep that text out of Telegram and the Hermes model. A private Google count in a terminal is a live read, not a chat alert. For accounts requiring no training, leave Google mail and calendar out of scheduled checks. |
-| Apple events, reminders or travel times | **Setup → Almanac**, below Connections | [Separate Mac app](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac). Turn on just the source you want. Travel requires Calendar and can send locations to Apple Maps. |
-| Bills or notes | [Source settings](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models) | Local bills file, Obsidian or Apple Notes on Mac. Choose only files you want Ruby to read. |
-| Help deciding what to say | [Local model setup](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models) or **Ruby's thinking** | The default uses a local llama.cpp router. Choosing the Ruby profile's Hermes model also needs a plugin and separate permission. Ruby treats it as remote, even on this computer. WORK and local-only content are excluded. Review the destination and spending limits first. |
-| Private reminders | [Set up messaging separately](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) | **Where Ruby texts you** currently offers no private route. Telegram is for personal reminders. WORK needs a verified iMessage setup with a separate Mac plugin. Without it Ruby holds the message. |
-| Just a heads-up | **Alert when a suggestion is waiting** | A fixed alert goes to one Hermes home channel, which could be a group. Read the suggestion locally. No WORK, action proposals, approvals or delivery receipt. This replaces other proactive messages, including the digest. |
+| Todoist | [Todoist reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/INTEGRATIONS.md#gmail-and-todoist) | Reads tasks. The only task list that works with day plans and [day suggestions](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Suggestions-and-Web-Lookups). Changing a task needs separate setup and your reply. |
+| Apple Calendar, Reminders or travel times | **Setup → Almanac** | Needs a [separate Mac app](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac). Turn on just the source you want. Travel needs Calendar and can send locations to Apple Maps. |
+| TickTick | **Setup → Connections → TickTick**, after [signing in through Hermes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/TICKTICK.md) | Reads today's unfinished tasks. Ruby can't complete or move them. You can also review a backup file offline. |
+| Hermes Kanban | **Setup → Connections → To-do list** | Appears if the Ruby profile has the `kanban` toolset. Read-only. Cards count as work. |
+| Gmail | [Gmail reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/INTEGRATIONS.md#gmail-and-todoist) | Reads unread inbox subjects, not bodies. |
+| Google Calendar | [Google Calendar reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md) | Reads titles, times and locations. |
+| Mail, notes, bills, weather or other assistants' conversations | [Source settings](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models) | Set in local files. |
+| Help deciding what to say | [Model setup](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models#which-model-does-ruby-use) | A local model, or your Hermes model through **Setup → Connections → Ruby's thinking**. |
+| Private reminders | [Telegram or iMessage](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) | Set up outside Controls. **Where Ruby texts you** is always empty. |
+| Just a heads-up | **Setup → Connections → Alert when a suggestion is waiting** | One fixed alert in a Hermes home channel. You read the suggestion on Ruby's computer. |
 
-**Which computer matters?** The one running Ruby, not your phone. The Connections options were checked offline on macOS, not with live accounts. On [Linux or Docker](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md), use non-Apple sources. [Windows 11](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/WINDOWS.md) is a practice preview; don't count on the Desktop interface or live messaging there.
+Use one task list at a time. Choosing Kanban switches Todoist and Reminders off. TickTick is refused until you turn the others off.
 
-## Choose one connection
+**Which privacy category?** For Gmail, Google Calendar, Todoist and TickTick, one category covers the whole account. Choose `work` for a mixed account. Anything involving work goes out by iMessage only, and a Hermes model isn't asked about it. Without iMessage, one work item can also hold back the personal reminders from the same check.
 
-![Setup showing health checks and the four Connections rows with fictional settings.](https://raw.githubusercontent.com/AtlasOmnia/ruby-for-hermes/main/docs/images/controls-setup.png)
+**Which computer matters?** The one running Ruby, not your phone. On [Linux or Docker](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LINUX.md), use sources that aren't Apple's. [Windows 11](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/WINDOWS.md) is a practice preview.
 
-1. Open **Ruby Controls** in the **ruby** profile. Go to **Setup → Connections**. Ruby lists supported options already set up in that Hermes profile. You don't enter passwords here.
-2. Before switching, check what you rely on. **Saving a task, model or private messaging choice stops Daily Rhythm (including the morning brief), Day Driver and Max support in this preview.** A task or model choice also stops the overnight dream. If you need those features, keep your existing setup.
-3. Select **Change**, pick an option and select **Review choice** (or **Review change**). Check the account, destination and effects. Choose **Confirm** only if they match.
-4. Check **Setup → Is everything working?** A saved choice isn't proof of access. For a Hermes model, follow the [plugin and permission steps](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HERMES-MODEL.md), including `rubyctl.py providers permit`. Controls cannot grant that permission.
-5. Keep scheduled jobs paused while you check the source and recipient. [Quickstart](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/QUICKSTART.md) separates practice checks, resuming jobs and allowing live messages. A resumed Telegram digest can post even in practice mode.
+## Before you switch
 
-**To disconnect:** choose **Change → Disconnect → Confirm**. This doesn't sign you out of Hermes. Ruby holds that role instead of silently restoring old settings. Disconnecting a model withdraws permission. An alert already handed to Hermes may still arrive.
+Some choices stop features you may rely on:
 
-**Returning to an existing task source?** Disconnect the task choice first. From `core/`, using the [provider guide’s Python environment](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md), run `python rubyctl.py providers resume-collector todoist` or `python rubyctl.py providers resume-collector reminders` for the source you already configured.
+| If you choose… | These stop |
+| --- | --- |
+| Hermes Kanban | Morning brief and other daily messages, day planning, Max support and the overnight run |
+| TickTick | Morning brief and other daily messages, day planning and Max support |
+| A Hermes model | The same as Kanban, plus reading your other assistants' conversations, sorting mail and finding overnight ideas. You can [allow the overnight run separately](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HERMES-MODEL.md#the-overnight-dream-off-by-default). |
+| The alert | All of Ruby's other messages, including the digest, plus day planning and Max support |
+| The [host relay](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HOST-RELAY.md) | Every other way of sending messages, plus day planning and Max support. It can still carry the morning brief. |
+
+Todoist, Almanac, Gmail, Google Calendar and a local model don't cause this.
+
+**Regular check-ins carry on, except around work items.** Kanban cards always count as work, so a check that includes one goes out by iMessage only and never uses a Hermes model.
+
+**The alert has no way back yet.** Turning it off doesn't bring Telegram or iMessage reminders back, and no command does. Try it only if you're happy to stay with it.
+
+## Choose one in Ruby Controls
+
+![Setup showing health checks and connection rows with fictional settings.](https://raw.githubusercontent.com/AtlasOmnia/ruby-for-hermes/main/docs/images/controls-setup.png)
+
+1. Open **Ruby Controls** in the **ruby** profile and go to **Setup → Connections**. Ruby lists what that Hermes profile already offers. You don't enter passwords here.
+2. Select **Change**, pick an option and select **Review choice**. Check the account, destination and effects, then **Confirm**. TickTick has its own short form.
+3. Check **Setup → Is everything working?** A saved choice isn't proof of access. A Hermes model also needs a [plugin and a permission](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HERMES-MODEL.md) that Controls can't grant.
+4. Keep scheduled jobs paused until you've checked the source and the recipient.
+
+**To disconnect:** choose **Change → Disconnect → Confirm**. TickTick has its own **Turn off** button. This doesn't sign you out of Hermes. Ruby holds that role instead of going back to an older setting. To go back to a task list or local model you had before, run the matching line from the repository root:
+
+```sh
+"$HERMES_PY" core/rubyctl.py providers resume-collector todoist    # or: reminders
+"$HERMES_PY" core/rubyctl.py providers rollback router
+```
 
 ## If you get stuck
 
-- **Nothing to choose?** Check the Ruby profile, not your usual chat profile. For alerts, Hermes must identify one exact home channel. A thread or relay won't work. For private messages, an empty list is expected.
-- **Changed or unavailable?** Check the account and destination again. If they are correct, review and select again. A changed model route needs new permission. Don't share tokens in support requests.
-- **No brief after a switch?** Check the limits above before changing your hours. [Troubleshooting](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Troubleshooting) covers the status commands.
-- **Looking for a mail or hotel watch?** **Setup → Practice watches** is for fictional records only in a strict synthetic practice profile. Opting in doesn't connect an inbox, start checks or change a booking. [Preview examples](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Beta-7-Preview).
+- **Nothing to choose?** Check the Ruby profile, not your usual chat profile. For alerts, Hermes must have exactly one home channel for that platform.
+- **Google reads fail with `data_use_restricted`?** Some accounts connected through Hermes refuse Ruby's readers, and a refused calendar holds every check. [What to do](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md#if-google-reads-fail-with-data_use_restricted)
+- **Changed or unavailable?** Check the account and destination, then review and select again. A changed model route needs new permission.
+- **No brief after a switch?** See [Before you switch](#before-you-switch), then [Troubleshooting](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Troubleshooting).
 
-[Provider details](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md) · [Current limits](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDER-RUNTIME.md#paths-that-are-fenced-not-wired) · [Privacy and recovery](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery)
+[Provider details](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md) · [Privacy and recovery](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery)

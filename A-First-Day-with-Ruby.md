@@ -1,35 +1,47 @@
-# A first day with Ruby
+# A sample day with Ruby
 
-Start with the morning brief. The other examples are separate options, not a sequence you have to enable. This guide describes `main` (Beta 7 preview).
+These examples are separate options, not a sequence you have to turn on. All names and events are invented.
 
 ## Morning: would you want this message?
 
-Run the [offline demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started). It uses invented records and scripted model answers. Look for two lines under **prepared brief**:
+The [offline demo](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Getting-Started) prepares this brief:
 
 > Your library card renewal is due today.
 >
 > The water bill is due today and is not on autopay.
 
-The second line tells you why the bill needs attention. The more interesting part is the line you **don't** see. The model claimed an action was complete. Look for `completed_action_claim=1` to see that Ruby dropped it, and `messages sent: 0` to confirm the brief stayed local. This tests the filter, not a live model's judgment.
+The second line tells you why the bill needs attention. The more interesting part is the line you **don't** see. The scripted model claimed an action was complete. Look for `completed_action_claim=1` to see that Ruby dropped it, and `messages sent: 0` to confirm the brief stayed on your computer.
 
-A separate [day plan](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/morning-plans.md) might propose time to renew the card. That's not part of the demo. In a configured plan, replying `go` can put blocks on your calendar. Read the proposed times first.
+With real sources, the brief can also list what's coming up, such as "Waiting on: Send the signed lease — due Wed". A separate [day plan](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/morning-plans.md) might propose a time to renew the card. Reply `go` to the plan only if you want those times on your calendar.
+
+## Midday: a better day for a task
+
+You keep putting off a task. At the Active level or higher, Ruby might write:
+
+> Suggested day: Mon Nov 30. Reply go and I'll move 1 Todoist task to Mon Nov 30 (undo within 24 h).
+
+If you don't reply, nothing changes. [How suggestions work](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Suggestions-and-Web-Lookups)
 
 ## Before a meeting: what should I bring?
 
-A calendar reminder tells you when to show up. If you want a checklist instead, try the [renewal meeting Mission](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Missions). You supply the agenda, permitted sources and decision deadline. Open the resulting packet and pick one claim to check against its source. If a price is missing, look under **Missing evidence** before relying on the recommendation.
-
-Missions start off. Preparing a packet doesn't send an email or book anything. Increasing the support level doesn't grant permission to act.
+A calendar reminder tells you when to show up. [Prep work](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Missions) gives you the agenda, a checklist and what's still missing. You read it on Ruby's computer. Ruby doesn't email anyone or book anything.
 
 ## Afternoon: what should reach my phone?
 
 | If you want… | Choose… |
 | --- | --- |
-| No messages while testing | Stay in practice mode, keep jobs paused and leave the digest disconnected. |
-| A heads-up in a connected Discord home channel | In **Setup → Connections → Alert when a suggestion is waiting**, review the destination before confirming. Anyone in that channel can see the alert. |
-| The actual text in a private conversation | Read the [private messaging setup](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) before choosing a delivery method. Discord alerts are not private chat. |
+| No messages while testing | Practice mode, paused jobs and no Telegram setup. |
+| The actual text in a private chat | [Telegram or iMessage](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging). |
+| A heads-up without the details | **Setup → Connections → Alert when a suggestion is waiting**. Anyone in that channel can see the alert, and it replaces Ruby's other messages. |
 
-The inbox alert says **“Ruby has a suggestion. Open Ruby to review it.”** Read the suggestion locally with `rubyctl.py notices review`. A reply or reaction grants no approval. Selecting alerts replaces other proactive messages, including the digest. For a walkthrough of the commands, see the [provider guide](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md#inbox-notifications-through-hermes).
+If a message helped, react with 👍 or reply "That was helpful". If it didn't, 👎 works too.
 
 ## End of the day: change one thing
 
-If you liked the timing but found the messages long, try **Style → Brief**. If the wording was fine but you were interrupted too often, choose **Quiet** on **Schedule**. If the timing was off by several hours, [check the time zone and reschedule](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls) before changing the support level.
+- Good timing but messages too long? Try **Style → Brief**.
+- Good wording but too many interruptions? Choose **Quiet** on **Schedule**.
+- Off by several hours? [Check the time zone](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls#use-your-own-time-zone) before changing the level.
+
+## Overnight
+
+If you turn on Ruby's overnight run, it sorts what it learned and ranks tomorrow's items. It sends nothing. An optional pass lists things you may want ready, and you mark each one useful or not under **Goals & routines → Routines**.

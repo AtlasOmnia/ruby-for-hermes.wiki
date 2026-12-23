@@ -1,19 +1,19 @@
 ## Do I need Almanac?
 
-Only if you want **Apple Calendar, Apple Reminders or Apple Maps travel times** through Ruby's Mac integration. Almanac is a separate, optional macOS app. It isn't bundled with Ruby, Ruby never installs it, and you don't need it to try the demo, use Google Calendar, prepare a meeting from a local agenda or run Ruby on Windows or Linux.
+Only if you want **Apple Calendar, Apple Reminders or Apple Maps travel times**. [Almanac](https://github.com/AtlasOmnia/almanac) is a separate, optional Mac app. Ruby doesn't include or install it. You don't need it for the demo, for Google Calendar or to run Ruby on Windows or Linux.
 
 ### If you don't have Almanac
 
-1. In the Ruby workspace's `collectors.json`, omit `reminders` and `travel`.
-2. Omit `calendar` too unless you've set up the [Google Calendar connector](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md).
-3. Check the next practice run. A failed calendar read can prevent the whole check, even when other sources work.
+In `collectors.json` in Ruby's data folder, leave out `reminders` and `travel`. Leave out `calendar` too, unless you use the [Google Calendar reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md). A calendar that fails can stop the whole check, even when other sources work.
 
-### If you already have it on your Mac
+### Connect it
 
-**In the Beta 7 preview:** open **Ruby Controls → Setup → Almanac** in the Ruby profile. Ruby looks for the app in `~/Applications` or `/Applications`. **Detected** only means the app was found. Ruby doesn't open it, check its permissions or confirm it's the app you trust. Below [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections), select **Turn on…** for one source, read its effects, then **Confirm**. Almanac still needs the relevant macOS permission when Ruby reads that source. Repeat only for the sources you want. Nothing here starts jobs. Disconnecting Calendar also turns off travel. [Almanac on macOS](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md#almanac-on-macos)
+1. [Build Almanac](https://github.com/AtlasOmnia/almanac#build-and-try-it) and put it in `~/Applications` or `/Applications` on the Mac that runs Ruby.
+2. Open **Ruby Controls → Setup** and find the **Almanac** card. **Detected** means only that the app was found.
+3. Select **Turn on…** for one source, read its effects, then **Confirm**.
+4. Allow Almanac under **System Settings → Privacy & Security → Calendars** or **Reminders** when Ruby first reads that source.
+5. Compare one event or reminder with the original before turning on the next source.
 
-**On Beta 5:** use the [Beta 5 examples](https://github.com/AtlasOmnia/ruby-for-hermes/tree/v0.1.0-beta.5/core/config) for the Mac running Ruby.
+Turning on a source doesn't start Ruby's jobs. Turning off Calendar also turns off travel. Reminders can't be used beside another task list. [Details and settings](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md#almanac-on-macos)
 
-Either way, start with one source. For Calendar, compare a known event time against the original. For Reminders, check one dated item. For travel, use an event with a location and check the estimate separately. A successful calendar read doesn't establish that the other two work.
-
-**Privacy:** These collectors read live data. Calendar can include synced Google and work calendars, and travel estimates can send locations to Apple Maps. Unmapped items count as WORK. A strict demo workspace should reject these sources. Keep practice fixtures separate from your real workspace. See [Privacy and recovery](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery).
+**Privacy:** these are real records, even in practice mode. Apple Calendar can include synced Google and work calendars. Travel estimates can send locations to Apple Maps. Anything you don't map to a category counts as work.
