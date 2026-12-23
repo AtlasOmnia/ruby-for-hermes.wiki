@@ -6,7 +6,7 @@ A reminder about a bill needs a due date. It doesn't need your inbox, calendar a
 
 | I want Ruby to see… | Option | What to check |
 | --- | --- | --- |
-| Tasks | Todoist, TickTick, Hermes Kanban or Apple Reminders (Mac) | Pick one. Kanban cards count as work. See [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections). |
+| Tasks | Todoist, TickTick (not on Windows yet), Hermes Kanban or Apple Reminders (Mac) | Pick one. Kanban cards count as work. See [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections). |
 | Events | Google Calendar through Hermes, or Apple Calendar (Mac) through [Almanac](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac) | Leave out a calendar you can't reach. If a configured calendar fails, Ruby skips the whole check. |
 | Mail | Gmail, or Apple Mail (Mac) | Normally inbox mail from the last day. Gmail gives unread subjects only. Apple Mail gives unread or flagged mail from the accounts set up in that app (Google accounts there haven't been tested), with the message text unless you turn `bodies` off. |
 | Bills | A local bills file, plus dated tasks and calendar events. Ruby may also mention a bill it sees in new mail | Check dates and missing amounts. Ruby shows a missing amount rather than guessing. |

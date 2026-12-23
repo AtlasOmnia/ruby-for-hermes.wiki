@@ -7,7 +7,7 @@ For the [sample brief](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Gettin
 | I want… | Where to set it up | What it can and cannot do |
 | --- | --- | --- |
 | Todoist | [Todoist reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/INTEGRATIONS.md#gmail-and-todoist) | Reads tasks. The only task list that works with day plans and [day suggestions](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Suggestions-and-Web-Lookups). Changing a task needs separate setup and your reply. |
-| TickTick | **Setup → Connections → TickTick**, after [signing in through Hermes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/TICKTICK.md) | Reads today's unfinished tasks. Ruby can't complete or move them. You can also review a backup file offline. |
+| TickTick | **Setup → Connections → TickTick**, after [signing in through Hermes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/TICKTICK.md) | Reads today's unfinished tasks. Doesn't work on Windows yet. Ruby can't complete or move them. You can also review a backup file offline. |
 | Hermes Kanban | **Setup → Connections → To-do list** | Appears if the Ruby profile has the `kanban` toolset. Read-only. Kanban cards have no due dates and count as work, so without iMessage (Mac) Ruby can't message you about them, and a card can hold back other reminders from the same check. |
 | Gmail | [Gmail reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/INTEGRATIONS.md#gmail-and-todoist) | Reads unread inbox subjects, not bodies. |
 | Google Calendar | [Google Calendar reader](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md) | Reads titles, times and locations. |
