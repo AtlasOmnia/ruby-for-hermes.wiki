@@ -42,9 +42,11 @@ It can't tell you that the computer is off, asleep or offline. [What it can't de
 | Symptom | First check |
 | --- | --- |
 | Model shows `offline` | For llama.cpp, check its [endpoints](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models#which-model-does-ruby-use). For Ollama or LM Studio, set `"client": "openai-local"`. |
-| Replies are refused as `invalid_output` | Often a thinking model that ran out of room, or too small a context. [Recipes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LOCAL-INFERENCE.md#recipes-for-ollama-and-lm-studio) |
+| Checks fail as `truncated`, or replies are refused as `invalid_output` | Often a thinking model that ran out of room, or too small a context. [Recipes](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/LOCAL-INFERENCE.md#recipes-for-ollama-and-lm-studio) |
 | `data_use_restricted` | Your Google account doesn't allow Ruby's reader. [What to do](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CONNECTORS.md#if-google-reads-fail-with-data_use_restricted) |
 | `provider:model:host_capability_missing` | The `ruby_model` plugin isn't enabled for the Ruby profile. `rubyctl.py status` names the missing step. |
+| `model permission: stale` or "the model permission no longer matches" | The permission text changed in Beta 11.10. Run `rubyctl.py providers permit model …` again and confirm once. [Steps](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#what-a-hermes-model-never-sees) |
+| `secret_detected` (in `status`, or `model:refused:secret_detected` in `dream status`) | Ruby found what looks like a password, key or other secret in a request for your Hermes model, so she sent nothing for that check. Find the item that holds it and move the secret out of it, for example to a password manager. The next check tries again. [Details](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#what-a-hermes-model-never-sees) |
 | `provider:<role>:…` | A saved choice can't be used. Run `rubyctl.py providers status`, then choose again or disconnect. |
 | `providers status` offers nothing | Run it with the [environment shown here](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/PROVIDERS.md#command-line). |
 | `notices status` shows no options | Hermes must have one exact home channel for that platform. Threads and relays aren't offered. |

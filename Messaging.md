@@ -30,7 +30,7 @@ Hermes can post **"Ruby has a suggestion. Open Ruby to review it."** to a home c
 - A home channel can be a group, and everyone there sees the alert.
 - **It replaces Ruby's other messages**, including the morning brief and digest.
 - Only personal suggestions trigger it. Work and business items, questions and offers to change something don't.
-- **There's no way back yet.** Turning the alert off doesn't bring Telegram or iMessage reminders back.
+- **To go back to Telegram or iMessage**, turn the alert off, then press **Send normal messages again** in the same row. Until you do, Ruby sends nothing.
 - Nothing is sent in practice mode or while Ruby's jobs are paused.
 - WhatsApp's linked-device bridge is unofficial and can get an account banned. WhatsApp Cloud follows Meta's business rules. [WhatsApp details](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/INTEGRATIONS.md#where-should-ruby-alert-me)
 
@@ -43,7 +43,7 @@ Reply directly to the message you mean.
 | `go` | Accepts that offer or plan. A late `go` applies only to what is still possible |
 | `done`, `skip`, `later`, `+30` | Answers a check-in, and updates that block if you accepted the day plan |
 | `tomorrow` | Moves the task to tomorrow in Todoist, if you accepted the day plan and set up `ruby-hands` |
-| `undo` | Undoes a task change, within 24 hours |
+| `undo`, as a reply to the original suggestion or the "Applied" message | Undoes a task change, within 24 hours |
 | `stop`, `stop today`, `pause 2h`, `resume` | Controls interruptions |
 
 A plain "yes" doesn't mark a task done, and `done` doesn't complete it in Todoist. If you don't answer a check-in for an accepted plan, Ruby can move that block later the same day.

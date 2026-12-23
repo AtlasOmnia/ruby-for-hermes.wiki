@@ -31,15 +31,15 @@ Some choices stop features you may rely on:
 | --- | --- |
 | Hermes Kanban | Morning brief and other daily messages, day planning, Max support and the overnight run |
 | TickTick | Morning brief and other daily messages, day planning and Max support |
-| A Hermes model | The same as Kanban, plus reading your other assistants' conversations, sorting mail and finding overnight ideas. You can [allow the overnight run separately](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HERMES-MODEL.md#the-overnight-dream-off-by-default). |
+| A Hermes model | The same as Kanban, except that the [host relay](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HOST-RELAY.md) can still carry the daily messages. Also reading your other assistants' conversations, sorting mail and finding overnight ideas. You can [allow the overnight run separately](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HERMES-MODEL.md#the-overnight-dream-off-by-default). |
 | The alert | All of Ruby's other messages, including the digest, plus day planning and Max support |
-| The [host relay](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HOST-RELAY.md) | Every other way of sending messages, plus day planning and Max support. It can still carry the morning brief. |
+| The [host relay](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HOST-RELAY.md) | Every other way of sending messages, plus day planning and Max support. It can still carry the daily messages, unless a task list is chosen in Controls. |
 
 Todoist, Almanac, Gmail, Google Calendar and a local model don't cause this.
 
-**Regular check-ins carry on, except around work items.** Kanban cards always count as work, so a check that includes one goes out by iMessage only and never uses a Hermes model.
+**Regular check-ins carry on.** Kanban cards always count as work. With a local model, a check that includes one goes out by iMessage only. With a Hermes model, Ruby leaves work items out and asks about the rest.
 
-**The alert has no way back yet.** Turning it off doesn't bring Telegram or iMessage reminders back, and no command does. Try it only if you're happy to stay with it.
+**To go back after using the alert**, turn it off, then press **Send normal messages again** in the same row. Until you do, Ruby sends nothing.
 
 ## Choose one in Ruby Controls
 

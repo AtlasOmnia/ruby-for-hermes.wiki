@@ -16,7 +16,7 @@ For a short break, choose **Home → Pause Ruby** and a duration. **Rest of toda
 | Close | One open item to move forward on most checks | 12 / 6 | 3 |
 | Max | The most useful thing to ask or offer, when there is a reason to | 16 / 8 | 3 |
 
-These are ceilings, not targets. The morning brief, day plan and digest come on top. About a quarter of the limit is kept for check-ins and urgent events. If Ruby goes live on the day you install it, it sends at most two messages that day.
+These are ceilings, not targets. The day's first morning brief, first day plan and first digest come on top. About a quarter of the limit is kept for check-ins and urgent events. If Ruby goes live on the day you install it, it sends at most two messages that day.
 
 Its own suggestions and questions are at least an hour apart, unless an event starts within the hour or it's time to leave. Practice mode skips the text limit and the hourly gap, so it prepares more than Ruby would send. The question limit still applies.
 
@@ -35,7 +35,7 @@ At Max, Ruby checks every 30 minutes but asks its model only when something rele
 
 Under **Style → What Ruby should bring up**, add topics to mention and topics to leave alone. **Anything else Ruby should know** takes a sentence, such as "Lead with the deadline and give me one next step". Choose **Save these notes → Yes, save these notes**, then check that the line below says Ruby is using them. Notes guide what Ruby says. They don't block a subject completely or grant permission to act.
 
-If you have no goals or topics yet, **Setup → First goal and topics** walks you through one of each. If it says they're turned off, [turn them on](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#turn-goals-and-topics-on-or-off).
+If you have no goals or topics yet, **Setup → First goal and topics** walks you through one of each, and asks for your time zone if Ruby has never saved settings. If it says they're turned off, [turn them on](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#turn-goals-and-topics-on-or-off).
 
 ### Goals and routines
 
@@ -58,10 +58,10 @@ These daily messages start off. They need your sources and a model. From the rep
 
 - **Also today** and **This week** list dated commitments, up to seven days ahead. If Ruby couldn't read everything, the brief says so. Check the original before assuming something is done.
 - To add something no source shows, such as a form someone owes you, use the [commitments command](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#deadlines-and-commitments-in-the-morning-brief).
-- A **Gaps** line covers missed checks and failing sources. Ruby doesn't replay checks it missed.
+- The brief says when a source couldn't be checked or checks were missed. Ruby doesn't replay checks it missed.
 - The [day plan](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/morning-plans.md) is a separate message that proposes times. `go` approves it, so don't use it just to acknowledge the brief. Adding times to your calendar needs a separate calendar executor that isn't included.
 
-Some [connection choices](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections#before-you-switch) stop all of these.
+Some [connection choices](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections#before-you-switch) stop all of these. With a Hermes model, they run only through the host relay.
 
 ### Use your own time zone
 

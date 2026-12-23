@@ -39,12 +39,12 @@ You need Hermes 1.0 or newer. Installing turns on Ruby's `ruby_feedback` plugin 
 After installing you should see practice (`shadow`) mode and three paused jobs: Tick, Shadow digest and Dream. Nothing runs until you resume a job, and nothing is sent live until you switch to `pilot` yourself.
 
 1. Install [Ruby Controls](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/controls/README.md#install--rollback) if you want the settings page.
-2. Open **Home**. It offers **Give Ruby a starting point**: one goal, one topic to mention and one to leave alone. You can skip it.
-3. On **Schedule**, set your hours and time zone.
+2. Open **Home**. It offers **Give Ruby a starting point**: your time zone, one goal, one topic to mention and one to leave alone. You can skip it.
+3. On **Schedule**, set your hours, and your time zone if you skipped it. After choosing a zone other than New York, [run `rubyctl.py reschedule`](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#change-rubys-time-zone).
 4. [Connect one source](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections) and check a practice result against the original.
 
 ## Update Ruby
 
-Download the new source and follow [Upgrading](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#upgrading). Update Ruby first, then the optional `ruby-hands` and `ruby-prep` profiles, then Controls, all from the same source. Your mode, settings and paused jobs stay as they are.
+Download the new source and follow [Upgrading](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#upgrading). Update Ruby first, then the optional `ruby-hands` and `ruby-prep` profiles, then Controls, all from the same source. Your mode, settings and paused jobs stay as they are. If you use a Hermes model, confirm its permission once more after updating to Beta 11.10. Until you do, Ruby makes no check-in or daily-message model request; an overnight run you allowed keeps running. [How](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#what-a-hermes-model-never-sees)
 
 If it ends with `VERIFY FAILED: profile job count`, the new files are already installed. You probably added a job of your own to that profile. [What to do](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#if-verify-fails-after-an-upgrade)

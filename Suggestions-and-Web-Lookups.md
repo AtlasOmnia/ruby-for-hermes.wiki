@@ -6,13 +6,13 @@ At the **Active**, **Close** and **Max** levels, Ruby can end a message with a s
 
 > Suggested day: Mon Nov 30. Reply go and I'll move 1 Todoist task to Mon Nov 30 (undo within 24 h).
 
-- **What it can move:** one personal or business Todoist task with a date but no time, or with no due date. Never work items or repeating tasks, and never past a deadline Ruby can read.
+- **What it can move:** one personal or business Todoist task with a date but no time, or with no due date. Never work items or repeating tasks. Ruby must be able to tell whether the task has a deadline, and never moves it past one.
 - **Which day:** Ruby's code picks it, not the model. It looks at tomorrow, then at later days in the next week with nothing else dated. It doesn't know how busy a day really is.
 - **After you reply:** Ruby changes the task, reads it back and tells you whether it worked. If the task changed in the meantime, it leaves it alone.
 
 Ruby may also offer to move several tasks or change their priority, at any level. Those need your reply too, so read what the message says before you answer `go`.
 
-**To turn it on**, you need the optional [`ruby-hands` profile](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#checked-todoist-changes-optional-ruby-hands), and Todoist changes set to `ask`. Check with `"$HERMES_PY" core/rubyctl.py level`. Ruby expects two weeks of practice and useful ratings before it lets you raise the level, unless you [override that](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#day-suggestions).
+**To turn it on**, you need the optional [`ruby-hands` profile](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#set-up-ruby-hands-todoist-changes), and Todoist changes set to `ask`. Check with `"$HERMES_PY" core/rubyctl.py level`. Ruby expects two weeks of practice and useful ratings before it lets you raise the level, unless you [override that](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#day-suggestions).
 
 ## Look up event dates on the web
 
