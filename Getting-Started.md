@@ -45,6 +45,10 @@ After installing you should see practice (`shadow`) mode and three paused jobs: 
 
 ## Update Ruby
 
-Download the new source and follow [Upgrading](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#upgrading). Update Ruby first, then the optional `ruby-hands` and `ruby-prep` profiles, then Controls, all from the same source. Your mode, settings and paused jobs stay as they are. If you use a Hermes model, confirm its permission once more after updating to Beta 11.10. Until you do, Ruby makes no check-in or daily-message model request; an overnight run you allowed keeps running. [How](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#what-a-hermes-model-never-sees)
+Download the new source and follow [Upgrading](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#upgrading). Update Ruby first, then the optional `ruby-hands`, `ruby-prep` and `ruby-calendar` profiles, then Controls, all from the same source. Your mode, settings and paused jobs stay as they are. New options stay off until you choose them.
+
+If `ruby-hands` ends with `SETUP INCOMPLETE (installed correctly)`, the update worked. It names what's still missing, such as the Todoist token.
+
+If you use a Hermes model and come from a version before Beta 11.10, confirm its permission once more. Until you do, Ruby makes no check-in or daily-message model request; an overnight run you allowed keeps running. [How](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#what-a-hermes-model-never-sees)
 
 If it ends with `VERIFY FAILED: profile job count`, the new files are already installed. You probably added a job of your own to that profile. [What to do](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#if-verify-fails-after-an-upgrade)

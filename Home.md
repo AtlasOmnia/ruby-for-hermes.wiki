@@ -14,9 +14,9 @@ Ruby points out what needs attention and why. It hasn't paid the bill. [Try the 
 | Fewer or more check-ins, different hours or shorter messages | [Schedule, goals and style](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Daily-Rhythm-and-Controls) |
 | Help moving a task, or looking up an event's dates | [Suggestions and web lookups](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Suggestions-and-Web-Lookups) |
 | A checklist or packet before a meeting or deadline | [Prep work](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Prep-Work) |
-| To connect tasks, a calendar, mail or notes | [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections) |
+| To connect tasks, a calendar, mail, notes or weather | [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections) |
 | To choose a local or Hermes model | [Sources and models](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models) |
-| Messages on my phone, or just an alert | [Messages, alerts and feedback](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) |
+| Messages on my phone, through my main assistant, or just an alert | [Messages, alerts and feedback](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging) |
 | To pause Ruby or see what leaves my computer | [Privacy and recovery](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Privacy-and-Recovery) |
 | To find out why Ruby is quiet | [Troubleshooting](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Troubleshooting) |
 

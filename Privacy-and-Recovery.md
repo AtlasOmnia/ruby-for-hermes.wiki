@@ -2,8 +2,8 @@
 
 | Goal | Action |
 | --- | --- |
-| Take a break | **Home → Pause Ruby** and a duration, or `pause 2h` in Ruby's chat. **Rest of today** also cancels pending questions. |
-| Store messages instead of sending them | Switch to `shadow` (practice). The evening digest can still post to Telegram, and the chat can still reply. |
+| Take a break | **Home → Pause Ruby** and a duration, or `pause 2h` in Ruby's own Telegram or iMessage chat. **Rest of today** also cancels pending questions. |
+| Store messages instead of sending them | Switch to `shadow` (practice). The evening digest can still post to the chat Ruby uses, and the chat can still reply. |
 | Stop checks and the digest | Set `hold` and check for `hold: ON`. |
 | Stop scheduled work completely | [Pause the jobs by ID](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/RECOVERY.md#4-pause-the-scheduled-jobs). If you use the check monitor, turn it off first. |
 | Stop using a connection | [Disconnect it](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections#choose-one-in-ruby-controls). Ruby doesn't go back to an older setting by itself. |
@@ -47,8 +47,10 @@ Practice mode isn't offline. Connected sources read real records. For a trial wi
 | --- | --- |
 | A local model for check-ins | Nothing, as long as that server doesn't forward requests |
 | Chat with Ruby | What you write, plus Ruby's recent open messages, including work ones. They go to the chat model set for the `ruby` profile in Hermes, which may be hosted. |
-| A Hermes model for check-ins | Check-in content, and daily messages if the host relay carries them. Work and local-only items, work mail and notes Ruby may only point to, items without a lane, patterns learned from work, items in which Ruby recognises a secret, and earlier messages that may hold work content or such a secret are left out. If Ruby still recognises a secret anywhere in a request, nothing is sent (`secret_detected`). The overnight run sends only with its own permission. Ruby treats every Hermes model as remote. You approve what is shared and the limits. |
-| Telegram or iMessage | The messages Ruby sends you, and the Telegram digest if you leave it on |
+| A Hermes model for check-ins | Check-in content, and daily messages if your main assistant or another relay carries them. Work and local-only items, work mail and notes Ruby may only point to, items without a lane, patterns learned from work, items in which Ruby recognises a secret, and earlier messages that may hold work content or such a secret are left out. If Ruby still recognises a secret anywhere in a request, nothing is sent (`secret_detected`). The overnight run sends only with its own permission. Ruby treats every Hermes model as remote. You approve what is shared and the limits. |
+| Telegram, Discord, Matrix, iMessage or your main assistant | The messages Ruby sends you, including work ones where you allowed them, and the evening digest if you leave it on |
+| Ruby calendar | Plans you accept, as blocks with a fixed title, to Google |
+| Notion, Evernote or live Google Keep | Read requests to that service |
 | Prep work with public research on | Requests to the public pages you allowed |
 | The alert | One fixed line. The suggestion stays on this computer. |
 | Travel times or weather | Locations, to Apple Maps, OpenStreetMap services or Open-Meteo |
@@ -59,7 +61,7 @@ Ruby collects no analytics. [The full list](https://github.com/AtlasOmnia/ruby-f
 
 ### Work and private items
 
-- Work text goes out by iMessage only, and check-ins never send it to a Hermes model. Notes and calendars you don't map count as work.
+- Work text goes only to a private chat where you [allowed it](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Messaging#work-messages), or by iMessage. Local-only items go by iMessage only. Check-ins send neither to a Hermes model. Notes and calendars you don't map count as work.
 - Work task names in day-plan messages are hidden by default. Calendar titles have [their own setting](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/morning-plans.md#choose-where-names-can-appear).
 - Ruby blocks messages that seem to hold a password or key. It can miss some, so replace real values before sharing a report.
 

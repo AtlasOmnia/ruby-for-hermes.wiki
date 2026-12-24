@@ -43,7 +43,7 @@ Under **Goals & routines → Goals**, select **+ New goal**, type "Prepare for m
 
 For something that repeats, open **Routines → Add a routine**. You can pick a morning summary, a bill check, a habit or savings check-in, or write your own. Set the time, select **See what will happen**, then **Turn it on**. Results appear on this page, not in a message.
 
-**Overnight ideas** appear here too if you [turn them on](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#review-rubys-overnight-ideas). Mark each one **Useful** or **Not useful**. Ruby doesn't send these ideas.
+**Overnight ideas** appear here too if you [turn them on](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#review-rubys-overnight-ideas). Mark each one **Useful** or **Not useful**. Ruby sends none unless you turn on [**Send me one idea a day**](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#get-one-overnight-idea-a-day), which becomes available after enough useful reviews.
 
 ### Morning brief, midday check and wrap-up
 
@@ -59,9 +59,11 @@ These daily messages start off. They need your sources and a model. From the rep
 - **Also today** and **This week** list dated commitments, up to seven days ahead. If Ruby couldn't read everything, the brief says so. Check the original before assuming something is done.
 - To add something no source shows, such as a form someone owes you, use the [commitments command](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/USER-GUIDE.md#deadlines-and-commitments-in-the-morning-brief).
 - The brief says when a source couldn't be checked or checks were missed. Ruby doesn't replay checks it missed.
-- The [day plan](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/morning-plans.md) is a separate message that proposes times. `go` approves it, so don't use it just to acknowledge the brief. Adding times to your calendar needs a separate calendar executor that isn't included.
+- The [day plan](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/morning-plans.md) is a separate message that proposes times. It works with any one connected task list. `go` accepts it, so don't use it just to acknowledge the brief.
+- For a list without due dates, such as Kanban, tick today's tasks under **Goals & routines → Routines → Today's tasks**, then press **Save today's tasks**.
+- To put accepted plans on a calendar, set up **Setup → Ruby calendar**. Ruby makes a separate Google calendar and changes only that one. It has been tested with a stand-in for Google, not a real account. [Setup and removal](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/CALENDAR.md)
 
-Some [connection choices](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections#before-you-switch) stop all of these. With a Hermes model, they run only through the host relay.
+Some [connection choices](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections#before-you-switch) stop all of these. With a Hermes model, the daily messages run only through [your main assistant or another relay](https://github.com/AtlasOmnia/ruby-for-hermes/blob/main/docs/HOST-RELAY.md).
 
 ### Use your own time zone
 

@@ -15,7 +15,7 @@
 
 * [Connections](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Connections)
 * [Sources and models](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Sources-and-Models)
-* [Apple apps with Almanac (Mac, optional)](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac)
+* [Apple Calendar and Reminders (Mac)](https://github.com/AtlasOmnia/ruby-for-hermes/wiki/Almanac)
 
 **Staying in control**
 
